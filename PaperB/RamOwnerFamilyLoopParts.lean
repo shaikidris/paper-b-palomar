@@ -1563,7 +1563,7 @@ theorem opsPhase_code_size {bits inputCap workCap : Nat}
     (opsPhase (hi := hi) (hw := hw) ops).code.size = ops.length + 1 := by
   change (embedProgram _ (RamLayoutStraight.phase ops).code).size = _
   rw [size_embedProgram]
-  simp [RamLayoutStraight.phase, RamForestProgram.Sweep.mkPhase]
+  simp [RamLayoutStraight.phase, RamForestProgram.Sweep.mkPhase, Phase.ofLast]
 
 end SubBlock
 
