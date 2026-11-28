@@ -1,5 +1,12 @@
-import PaperB.ExitPackedFused
-import PaperB.ExitStoredCodec
+module
+
+public import PaperB.ExitPackedFused
+public import PaperB.ExitStoredCodec
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.JumpMapRoute.StoredExit
 

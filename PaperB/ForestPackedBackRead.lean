@@ -1,4 +1,11 @@
-import PaperB.ForestBackWords
+module
+
+public import PaperB.ForestBackWords
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RetainedProperLoss
 

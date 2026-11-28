@@ -1,6 +1,13 @@
-import PaperB.ForestLayoutTreeCost
-import PaperB.FastOriginalChildBuckets
-import PaperB.StaticTreeReader
+module
+
+public import PaperB.ForestLayoutTreeCost
+public import PaperB.FastOriginalChildBuckets
+public import PaperB.StaticTreeReader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.StaticGroupedTreeReader
 

@@ -1,8 +1,15 @@
-import PaperB.RamExitFamilyKernels
-import PaperB.RamExitFamilyCopies
-import PaperB.RamExitFamilyRegisters
-import PaperB.RamExitFamilyProgram
-import PaperB.RamExitFamilyLoop
+module
+
+public import PaperB.RamExitFamilyKernels
+public import PaperB.RamExitFamilyCopies
+public import PaperB.RamExitFamilyRegisters
+public import PaperB.RamExitFamilyProgram
+public import PaperB.RamExitFamilyLoop
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import PaperB.RamPairSliceBinding
+module
+
+public import PaperB.RamPairSliceBinding
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamPairWorkerCalls
 

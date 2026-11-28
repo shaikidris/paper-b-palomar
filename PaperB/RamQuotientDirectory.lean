@@ -1,5 +1,12 @@
-import PaperB.RamWeightedDirectory
-import PaperB.RamQuotientWindows
+module
+
+public import PaperB.RamWeightedDirectory
+public import PaperB.RamQuotientWindows
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

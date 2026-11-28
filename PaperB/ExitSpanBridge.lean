@@ -1,4 +1,11 @@
-import PaperB.ExitSummary
+module
+
+public import PaperB.ExitSummary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitSpanBridge
 

@@ -1,4 +1,11 @@
-import PaperB.SiblingBlocks
+module
+
+public import PaperB.SiblingBlocks
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Finite sibling key indexing

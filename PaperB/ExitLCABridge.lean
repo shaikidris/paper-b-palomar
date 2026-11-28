@@ -1,5 +1,12 @@
-import PaperB.ExitSummary
-import PaperB.SemanticLCA
+module
+
+public import PaperB.ExitSummary
+public import PaperB.SemanticLCA
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

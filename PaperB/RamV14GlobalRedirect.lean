@@ -1,8 +1,15 @@
-import PaperB.RamProgram
-import PaperB.RamForestPhaseLink
-import PaperB.RamDagReachKahn
-import PaperB.RamQuotientEmitter
-import PaperB.RamPrefixAndForestLoop
+module
+
+public import PaperB.RamProgram
+public import PaperB.RamForestPhaseLink
+public import PaperB.RamDagReachKahn
+public import PaperB.RamQuotientEmitter
+public import PaperB.RamPrefixAndForestLoop
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

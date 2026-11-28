@@ -1,6 +1,13 @@
-import PaperB.RamTreeTraversal
-import PaperB.RamEulerLCA
-import PaperB.RamEulerScatterLoop
+module
+
+public import PaperB.RamTreeTraversal
+public import PaperB.RamEulerLCA
+public import PaperB.RamEulerScatterLoop
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.ForestSlimIndex
-import PaperB.SmallQuotient
+module
+
+public import PaperB.ForestSlimIndex
+public import PaperB.SmallQuotient
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.QuotientMembership
 

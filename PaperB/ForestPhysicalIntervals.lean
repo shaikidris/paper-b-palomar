@@ -1,5 +1,12 @@
-import PaperB.ForestTopologicalTotal
-import PaperB.StaticOracleTree
+module
+
+public import PaperB.ForestTopologicalTotal
+public import PaperB.StaticOracleTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 open _root_.EX16 _root_.EX24 _root_.EX24.PreStep _root_.EX24.PreparedSweep

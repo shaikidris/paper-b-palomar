@@ -1,5 +1,12 @@
-import PaperB.RamExitFamilyRom
-import PaperB.RamExitFamilyLoop
+module
+
+public import PaperB.RamExitFamilyRom
+public import PaperB.RamExitFamilyLoop
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

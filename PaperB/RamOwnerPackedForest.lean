@@ -1,5 +1,12 @@
-import PaperB.RamForestColumns
-import PaperB.RamForestFinishBanks
+module
+
+public import PaperB.RamForestColumns
+public import PaperB.RamForestFinishBanks
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

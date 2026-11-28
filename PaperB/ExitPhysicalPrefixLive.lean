@@ -1,7 +1,14 @@
-import PaperB.ForestEventChronology
-import PaperB.ExitParentEarlier
-import PaperB.ExitRealFirstLabel
-import PaperB.ExitLinearSchedule
+module
+
+public import PaperB.ForestEventChronology
+public import PaperB.ExitParentEarlier
+public import PaperB.ExitRealFirstLabel
+public import PaperB.ExitLinearSchedule
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep.ChronologicalIndex
 

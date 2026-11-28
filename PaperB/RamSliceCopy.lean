@@ -1,6 +1,13 @@
-import PaperB.RamProgram
-import PaperB.PackedSectionSeal
-import PaperB.ForestOrderRank
+module
+
+public import PaperB.RamProgram
+public import PaperB.PackedSectionSeal
+public import PaperB.ForestOrderRank
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

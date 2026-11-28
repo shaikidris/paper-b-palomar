@@ -1,7 +1,14 @@
-import PaperB.ExitPackedRuntime
-import PaperB.ExitDirectDepthInv
-import PaperB.ExitPartialOccupancy
-import PaperB.ExitPhysicalDepthColumn
+module
+
+public import PaperB.ExitPackedRuntime
+public import PaperB.ExitDirectDepthInv
+public import PaperB.ExitPartialOccupancy
+public import PaperB.ExitPhysicalDepthColumn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.BuiltExit.PackedRuntime.DirectIntegration
 

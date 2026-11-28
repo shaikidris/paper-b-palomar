@@ -1,4 +1,11 @@
-import PaperB.LastExit
+module
+
+public import PaperB.LastExit
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

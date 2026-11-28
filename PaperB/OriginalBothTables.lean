@@ -1,4 +1,11 @@
-import PaperB.OriginalStaticFull
+module
+
+public import PaperB.OriginalStaticFull
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX44.RetainedRouteProof.OriginalStaticConnector.Full
 

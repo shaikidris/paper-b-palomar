@@ -1,5 +1,12 @@
-import PaperB.RamOrderedTreeBuild
-import PaperB.RamPairCandidate
+module
+
+public import PaperB.RamOrderedTreeBuild
+public import PaperB.RamPairCandidate
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

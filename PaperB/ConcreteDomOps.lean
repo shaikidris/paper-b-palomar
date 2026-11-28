@@ -1,5 +1,12 @@
-import PaperB.DomBuildStep
-import PaperB.DomPredecessorFold
+module
+
+public import PaperB.DomBuildStep
+public import PaperB.DomPredecessorFold
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace EX15

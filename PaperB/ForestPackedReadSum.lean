@@ -1,5 +1,12 @@
-import PaperB.ForestRealCounts
-import PaperB.ForestPackedSearch
+module
+
+public import PaperB.ForestRealCounts
+public import PaperB.ForestPackedSearch
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep.PackedReads
 

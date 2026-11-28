@@ -1,6 +1,13 @@
-import PaperB.RamCanonicalDropPack
-import PaperB.RamWeightedStaticTree
-import PaperB.RamStridedColumn
+module
+
+public import PaperB.RamCanonicalDropPack
+public import PaperB.RamWeightedStaticTree
+public import PaperB.RamStridedColumn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

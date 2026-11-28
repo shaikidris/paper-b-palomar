@@ -1,6 +1,13 @@
-import PaperB.ForestInstallCapacity
-import PaperB.ForestEventChronology
-import PaperB.ForestMeasuredWork
+module
+
+public import PaperB.ForestInstallCapacity
+public import PaperB.ForestEventChronology
+public import PaperB.ForestMeasuredWork
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep
 

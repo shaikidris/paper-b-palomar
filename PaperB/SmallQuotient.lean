@@ -1,4 +1,11 @@
-import PaperB.Forest
+module
+
+public import PaperB.Forest
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Add after the buildProperLossForest invariants.
 open PaperB PaperB.LabelledQuotient

@@ -1,5 +1,12 @@
-import PaperB.RamWeightedCall
-import PaperB.RamDecodeDrops
+module
+
+public import PaperB.RamWeightedCall
+public import PaperB.RamDecodeDrops
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import PaperB.RamProgram
+module
+
+public import PaperB.RamProgram
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Append at top level in the same file as `reg`, `put`, `reg_put`,
 -- `add_at`, and `add_value`, after those lemmas and `Steps.halts`.

@@ -1,4 +1,11 @@
-import PaperB.Graph
+module
+
+public import PaperB.Graph
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Paper B EX1.2: semantic dominance and predecessor recurrence. -/
 

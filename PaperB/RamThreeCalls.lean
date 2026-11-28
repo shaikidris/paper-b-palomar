@@ -1,4 +1,11 @@
-import PaperB.RamWideWorker
+module
+
+public import PaperB.RamWideWorker
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

@@ -1,5 +1,12 @@
-import PaperB.RamDropSchedule
-import PaperB.RamQuotientCopy
+module
+
+public import PaperB.RamDropSchedule
+public import PaperB.RamQuotientCopy
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

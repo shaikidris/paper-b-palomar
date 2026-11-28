@@ -1,6 +1,13 @@
-import PaperB.RamForestSweepInit
-import PaperB.RamForestSweepDriver
-import PaperB.RamForestSweepStage2c
+module
+
+public import PaperB.RamForestSweepInit
+public import PaperB.RamForestSweepDriver
+public import PaperB.RamForestSweepStage2c
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

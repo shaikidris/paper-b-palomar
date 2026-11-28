@@ -1,7 +1,14 @@
-import PaperB.LabelledTransport
-import PaperB.FiniteSiblingFlat
-import PaperB.DenseRuntimeGraph
-import PaperB.DensePackingCode
+module
+
+public import PaperB.LabelledTransport
+public import PaperB.FiniteSiblingFlat
+public import PaperB.DenseRuntimeGraph
+public import PaperB.DensePackingCode
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.DenseOriginalQuotient
 

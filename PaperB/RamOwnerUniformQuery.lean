@@ -1,9 +1,16 @@
-import Lean
-import PaperB.RamOwnerRetainedCertificate
-import PaperB.RamPairQuerySetup
-import PaperB.RamQuotientReader
-import PaperB.ExitActualContract
-import PaperB.LastExitIntervals
+module
+
+public import Lean
+public import PaperB.RamOwnerRetainedCertificate
+public import PaperB.RamPairQuerySetup
+public import PaperB.RamQuotientReader
+public import PaperB.ExitActualContract
+public import PaperB.LastExitIntervals
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

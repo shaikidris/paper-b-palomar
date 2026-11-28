@@ -1,5 +1,12 @@
-import PaperB.FullDomScan
-import PaperB.PackedStaticLayout
+module
+
+public import PaperB.FullDomScan
+public import PaperB.PackedStaticLayout
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

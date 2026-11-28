@@ -1,6 +1,13 @@
-import PaperB.RamKnownExitLink
-import PaperB.RamDataSliceAdapter
-import PaperB.RamOccurrenceWeights
+module
+
+public import PaperB.RamKnownExitLink
+public import PaperB.RamDataSliceAdapter
+public import PaperB.RamOccurrenceWeights
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

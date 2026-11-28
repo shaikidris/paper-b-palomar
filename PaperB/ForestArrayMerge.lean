@@ -1,4 +1,11 @@
-import PaperB.PairDictionary
+module
+
+public import PaperB.PairDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 The reusable first module: an executable two-bank cursor merge and an exact

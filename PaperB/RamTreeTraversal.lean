@@ -1,6 +1,13 @@
-import PaperB.RamTreeRecordBuild
-import PaperB.RamDomAndStaticTree
-import PaperB.RamForestPackedFinish
+module
+
+public import PaperB.RamTreeRecordBuild
+public import PaperB.RamDomAndStaticTree
+public import PaperB.RamForestPackedFinish
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

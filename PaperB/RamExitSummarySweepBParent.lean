@@ -1,7 +1,14 @@
-import PaperB.RamExitSummarySweepBParentPrepare
-import PaperB.RamExitSummarySweepBFresh
-import PaperB.RamExitSummarySweepAJoin
-import PaperB.RamExitSummarySweepBParentWrite
+module
+
+public import PaperB.RamExitSummarySweepBParentPrepare
+public import PaperB.RamExitSummarySweepBFresh
+public import PaperB.RamExitSummarySweepAJoin
+public import PaperB.RamExitSummarySweepBParentWrite
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

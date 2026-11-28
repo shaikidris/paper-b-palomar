@@ -1,7 +1,14 @@
-import PaperB.RamExitSummaryStage3
-import PaperB.RamExitSummaryEvalLoop
-import PaperB.RamExitSummarySweepRows
-import PaperB.RamExitSummarySweepMap
+module
+
+public import PaperB.RamExitSummaryStage3
+public import PaperB.RamExitSummaryEvalLoop
+public import PaperB.RamExitSummarySweepRows
+public import PaperB.RamExitSummarySweepMap
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

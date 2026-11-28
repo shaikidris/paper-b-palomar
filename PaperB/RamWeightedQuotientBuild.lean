@@ -1,7 +1,14 @@
-import PaperB.RamWeightedSlices
-import PaperB.RamWeightedArguments
+module
 
-import PaperB.RamTreeBuildCapacity
+public import PaperB.RamWeightedSlices
+public import PaperB.RamWeightedArguments
+
+public import PaperB.RamTreeBuildCapacity
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

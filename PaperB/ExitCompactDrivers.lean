@@ -1,7 +1,14 @@
-import PaperB.ExitArraySchedule
-import PaperB.ExitPhysicalSchedule
-import PaperB.ExitLinearSchedule
-import PaperB.ExitPhysicalKeys
+module
+
+public import PaperB.ExitArraySchedule
+public import PaperB.ExitPhysicalSchedule
+public import PaperB.ExitLinearSchedule
+public import PaperB.ExitPhysicalKeys
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Exit.OrderedReaderResult
 

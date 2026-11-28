@@ -1,5 +1,12 @@
-import PaperB.DenseRealOwnership
-import PaperB.DenseArcRecode
+module
+
+public import PaperB.DenseRealOwnership
+public import PaperB.DenseArcRecode
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.DenseQuotientRows
 

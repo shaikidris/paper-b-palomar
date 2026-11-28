@@ -1,4 +1,11 @@
-import PaperB.DominatorChain
+module
+
+public import PaperB.DominatorChain
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Paper B EX1.3: semantic entry and within-subtree paths. -/
 

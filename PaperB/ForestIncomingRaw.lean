@@ -1,5 +1,12 @@
-import PaperB.QuotientArrays
-import PaperB.ArcBuckets
+module
+
+public import PaperB.QuotientArrays
+public import PaperB.ArcBuckets
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

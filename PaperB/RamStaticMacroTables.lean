@@ -1,6 +1,13 @@
-import PaperB.RamMacroPrepare
-import PaperB.RamStaticLogTable
-import PaperB.RamBlockMetadata
+module
+
+public import PaperB.RamMacroPrepare
+public import PaperB.RamStaticLogTable
+public import PaperB.RamBlockMetadata
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

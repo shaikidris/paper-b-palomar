@@ -1,7 +1,14 @@
-import Lean
-import PaperB.SeedOrder
-import PaperB.ForestIntervals
-import PaperB.ExitPaths
+module
+
+public import Lean
+public import PaperB.SeedOrder
+public import PaperB.ForestIntervals
+public import PaperB.ExitPaths
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX42
 namespace ArraySweep

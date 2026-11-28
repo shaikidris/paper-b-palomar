@@ -1,5 +1,12 @@
-import PaperB.ExitLinearSchedule
-import PaperB.ExitPhysicalPass
+module
+
+public import PaperB.ExitLinearSchedule
+public import PaperB.ExitPhysicalPass
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option maxHeartbeats 2000000
 

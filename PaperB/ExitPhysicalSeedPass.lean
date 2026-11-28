@@ -1,5 +1,13 @@
-import PaperB.ExitPhysicalOneSlot
-import PaperB.ExitPhysicalPass
+module
+
+public import PaperB.ExitPhysicalOneSlot
+public import PaperB.ExitPhysicalPass
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 set_option maxHeartbeats 2000000
 
 namespace PaperB.ExitPhysicalSeedPass

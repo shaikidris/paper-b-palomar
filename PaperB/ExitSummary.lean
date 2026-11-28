@@ -1,7 +1,14 @@
+module
+
 -- PaperB/ExitSummary.lean
 -- Toolchain: leanprover/lean4:v4.35.0-rc3
-import Std
-import PaperB.ExitMap
+public import Std
+public import PaperB.ExitMap
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitSummary
 

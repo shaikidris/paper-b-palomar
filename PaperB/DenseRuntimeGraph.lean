@@ -1,7 +1,14 @@
-import PaperB.DenseRealOwnership
-import PaperB.FastQuotientRows
-import PaperB.DenseArcRow
-import PaperB.QuotientArrays
+module
+
+public import PaperB.DenseRealOwnership
+public import PaperB.FastQuotientRows
+public import PaperB.DenseArcRow
+public import PaperB.QuotientArrays
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.DenseOriginalQuotient
 

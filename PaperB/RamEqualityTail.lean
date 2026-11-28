@@ -1,4 +1,11 @@
-import PaperB.RamConcreteSetup
+module
+
+public import PaperB.RamConcreteSetup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option maxHeartbeats 8000000

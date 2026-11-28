@@ -1,6 +1,13 @@
-import PaperB.RamEulerRangeQuery
-import PaperB.StaticEulerOffsets
-import PaperB.RamDomAndStaticTree
+module
+
+public import PaperB.RamEulerRangeQuery
+public import PaperB.StaticEulerOffsets
+public import PaperB.RamDomAndStaticTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

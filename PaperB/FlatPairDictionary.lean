@@ -1,5 +1,12 @@
-import PaperB.ForestSlimIndex
-import PaperB.RamLexPairCuts
+module
+
+public import PaperB.ForestSlimIndex
+public import PaperB.RamLexPairCuts
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ForestSlimIndex.FlatPairDictionary
 

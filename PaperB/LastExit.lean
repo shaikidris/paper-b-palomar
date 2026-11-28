@@ -1,7 +1,14 @@
-import PaperB.ThirdBlock
-import PaperB.ExitNonempty
-import PaperB.PartialBlock
-import PaperB.SemanticLCA
+module
+
+public import PaperB.ThirdBlock
+public import PaperB.ExitNonempty
+public import PaperB.PartialBlock
+public import PaperB.SemanticLCA
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

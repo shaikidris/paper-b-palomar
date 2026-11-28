@@ -1,6 +1,13 @@
-import PaperB.ThirdReachableRoute
-import PaperB.FiniteSiblingFlat
-import PaperB.OriginalStaticConnector
+module
+
+public import PaperB.ThirdReachableRoute
+public import PaperB.FiniteSiblingFlat
+public import PaperB.OriginalStaticConnector
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

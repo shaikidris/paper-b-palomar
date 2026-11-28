@@ -1,4 +1,11 @@
-import PaperB.ExitPaths
+module
+
+public import PaperB.ExitPaths
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Finite topological sweep and proper-loss forest construction (Lemma 3.1) for Paper B. -/
 

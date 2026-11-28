@@ -1,5 +1,12 @@
-import PaperB.ExitActualInputsBuild
-import PaperB.StaticOccurrenceTree
+module
+
+public import PaperB.ExitActualInputsBuild
+public import PaperB.StaticOccurrenceTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,6 +1,13 @@
-import PaperB.RamWeightedQuotientBuild
-import PaperB.RamExitFamilyInit
-import PaperB.RamRegisterTrace
+module
+
+public import PaperB.RamWeightedQuotientBuild
+public import PaperB.RamExitFamilyInit
+public import PaperB.RamRegisterTrace
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.ExitCompactDriverIndex
-import PaperB.ExitCompactSchedule
+module
+
+public import PaperB.ExitCompactDriverIndex
+public import PaperB.ExitCompactSchedule
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Exit.OrderedReaderResult
 

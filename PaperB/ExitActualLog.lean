@@ -1,6 +1,13 @@
-import PaperB.ForestOrderedReader
-import PaperB.ForestEventChronology
-import PaperB.ExitGroupedFresh
+module
+
+public import PaperB.ForestOrderedReader
+public import PaperB.ForestEventChronology
+public import PaperB.ExitGroupedFresh
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open _root_.EX24 _root_.EX24.PreStep _root_.EX24.PreparedSweep
 open _root_.EX24.PreparedSweep.ChronologicalIndex PaperB

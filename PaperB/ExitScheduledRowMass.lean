@@ -1,5 +1,12 @@
-import PaperB.ExitLinearSchedule
-import PaperB.ForestInputPrepStorage
+module
+
+public import PaperB.ExitLinearSchedule
+public import PaperB.ForestInputPrepStorage
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX24.InputPrepCheckpoint
 

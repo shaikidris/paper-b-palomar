@@ -1,4 +1,12 @@
-import Std
+module
+
+public import Std
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option backward.proofsInPublic true
 
 /-! Paper B's finite DAGs, bounded failures, and deterministic Word-RAM model.
 The input is the outgoing adjacency lists in compressed sparse row form.

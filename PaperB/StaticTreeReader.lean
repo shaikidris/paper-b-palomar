@@ -1,6 +1,13 @@
-import PaperB.PackedStaticLayout
-import PaperB.StaticLinearHead
-import PaperB.ActualChildRanges
+module
+
+public import PaperB.PackedStaticLayout
+public import PaperB.StaticLinearHead
+public import PaperB.ActualChildRanges
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.StaticTreeReader
 

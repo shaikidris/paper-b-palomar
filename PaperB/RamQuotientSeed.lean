@@ -1,5 +1,12 @@
-import PaperB.RamQuotientCopy
-import PaperB.RamQuotientSeedHeader
+module
+
+public import PaperB.RamQuotientCopy
+public import PaperB.RamQuotientSeedHeader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

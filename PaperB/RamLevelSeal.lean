@@ -1,7 +1,14 @@
-import PaperB.RamLevelHeader
-import PaperB.RamLevelQuery
-import PaperB.RamEulerLCA
-import PaperB.RamPackedLevelTable
+module
+
+public import PaperB.RamLevelHeader
+public import PaperB.RamLevelQuery
+public import PaperB.RamEulerLCA
+public import PaperB.RamPackedLevelTable
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

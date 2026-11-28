@@ -1,6 +1,13 @@
-import PaperB.ForestBuildPackedWords
-import PaperB.ForestEndpointFinish
-import PaperB.KahnDecreasing
+module
+
+public import PaperB.ForestBuildPackedWords
+public import PaperB.ForestEndpointFinish
+public import PaperB.KahnDecreasing
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

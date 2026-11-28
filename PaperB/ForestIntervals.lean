@@ -1,4 +1,11 @@
-import PaperB.Forest
+module
+
+public import PaperB.Forest
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Static child bucketing and DFS preorder ancestry intervals `(tin, tout)` for
     `ProperLossForest` (Paper B v1.3, Lemma 3.2 `O(1)` known-node proper-loss test). -/

@@ -1,5 +1,12 @@
-import PaperB.RamExitSummarySweepBParentHeader
-import PaperB.RamExitSummarySweepBPair
+module
+
+public import PaperB.RamExitSummarySweepBParentHeader
+public import PaperB.RamExitSummarySweepBPair
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

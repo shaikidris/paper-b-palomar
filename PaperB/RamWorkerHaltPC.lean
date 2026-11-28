@@ -1,5 +1,12 @@
-import PaperB.RamTracePreHalt
-import PaperB.RamPredecessorWorker
+module
+
+public import PaperB.RamTracePreHalt
+public import PaperB.RamPredecessorWorker
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

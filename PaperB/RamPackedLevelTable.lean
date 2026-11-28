@@ -1,6 +1,13 @@
-import PaperB.RamMicroLevelShape
-import PaperB.RamMicroTableSetup
-import PaperB.RamStaticEulerSeal
+module
+
+public import PaperB.RamMicroLevelShape
+public import PaperB.RamMicroTableSetup
+public import PaperB.RamStaticEulerSeal
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

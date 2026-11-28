@@ -1,5 +1,12 @@
-import PaperB.RamQuotientNativeBuild
-import PaperB.RamPairTreeWindow
+module
+
+public import PaperB.RamQuotientNativeBuild
+public import PaperB.RamPairTreeWindow
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.RamOwnerRetentionEntry
-import PaperB.RamOwnerLookupComplete
+module
+
+public import PaperB.RamOwnerRetentionEntry
+public import PaperB.RamOwnerLookupComplete
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

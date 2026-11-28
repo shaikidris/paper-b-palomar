@@ -1,5 +1,12 @@
-import PaperB.RamOwnerReaderEntry
-import PaperB.RamOwnerSourceControls
+module
+
+public import PaperB.RamOwnerReaderEntry
+public import PaperB.RamOwnerSourceControls
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

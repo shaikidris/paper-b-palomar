@@ -1,5 +1,12 @@
-import PaperB.Kahn
-import PaperB.StaticLinearHead
+module
+
+public import PaperB.Kahn
+public import PaperB.StaticLinearHead
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.KahnInverse
 

@@ -1,6 +1,13 @@
-import PaperB.RamTreeRecordRow
-import PaperB.RamBoundaryLevel
-import PaperB.RamCountLoop
+module
+
+public import PaperB.RamTreeRecordRow
+public import PaperB.RamBoundaryLevel
+public import PaperB.RamCountLoop
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import PaperB.TopologicalRank
+module
+
+public import PaperB.TopologicalRank
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX15
 

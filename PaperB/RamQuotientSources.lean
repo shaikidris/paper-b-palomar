@@ -1,7 +1,14 @@
-import PaperB.RamForestDropColumns
-import PaperB.RamOccurrenceScan
-import PaperB.RamQuotientHeader
-import PaperB.RamRegisterTrace
+module
+
+public import PaperB.RamForestDropColumns
+public import PaperB.RamOccurrenceScan
+public import PaperB.RamQuotientHeader
+public import PaperB.RamRegisterTrace
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

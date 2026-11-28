@@ -1,4 +1,11 @@
-import PaperB.RamMultiReturn
+module
+
+public import PaperB.RamMultiReturn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamProgram.FixedROM
 

@@ -1,6 +1,13 @@
-import PaperB.ForestHead
-import PaperB.PairLookup
-import PaperB.Jumps
+module
+
+public import PaperB.ForestHead
+public import PaperB.PairLookup
+public import PaperB.Jumps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 EX2.4 — dynamic pair installation.

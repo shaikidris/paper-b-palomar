@@ -1,5 +1,12 @@
-import PaperB.RamProgram
-import PaperB.ForestCompactPeak
+module
+
+public import PaperB.RamProgram
+public import PaperB.ForestCompactPeak
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

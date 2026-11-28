@@ -1,5 +1,12 @@
-import PaperB.ForestArrayMerge
-import PaperB.PairDictionary
+module
+
+public import PaperB.ForestArrayMerge
+public import PaperB.PairDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

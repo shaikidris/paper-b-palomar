@@ -1,6 +1,13 @@
-import PaperB.ForestTopologicalTotal
-import PaperB.JumpRegionInit
-import PaperB.SmallQuotient
+module
+
+public import PaperB.ForestTopologicalTotal
+public import PaperB.JumpRegionInit
+public import PaperB.SmallQuotient
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep
 

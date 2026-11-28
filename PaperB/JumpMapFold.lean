@@ -1,4 +1,11 @@
-import PaperB.ExitMap
+module
+
+public import PaperB.ExitMap
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- Append after the supplied `PaperB.ExitMap` algebra.
 

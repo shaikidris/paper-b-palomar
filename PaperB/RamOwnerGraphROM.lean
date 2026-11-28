@@ -1,8 +1,15 @@
-import PaperB.RamOwnerExitROM
-import PaperB.RamOwnerPayload
-import PaperB.RamOwnerExitGraphEntry
-import PaperB.RamOwnerSourceTrace
-import PaperB.RamOwnerLiveForest
+module
+
+public import PaperB.RamOwnerExitROM
+public import PaperB.RamOwnerPayload
+public import PaperB.RamOwnerExitGraphEntry
+public import PaperB.RamOwnerSourceTrace
+public import PaperB.RamOwnerLiveForest
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

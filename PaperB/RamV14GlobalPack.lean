@@ -1,11 +1,18 @@
-import PaperB.RamV14Contract
-import PaperB.RamV14QueryDispatch
-import PaperB.RamGlobalStaticTree
-import PaperB.RamQuotientEmitter
-import PaperB.RamStaticReaderBridge
-import PaperB.RamPrefixAndForestLoop
-import PaperB.RamSealedPacker
-import PaperB.RamSealedOracleAssembly
+module
+
+public import PaperB.RamV14Contract
+public import PaperB.RamV14QueryDispatch
+public import PaperB.RamGlobalStaticTree
+public import PaperB.RamQuotientEmitter
+public import PaperB.RamStaticReaderBridge
+public import PaperB.RamPrefixAndForestLoop
+public import PaperB.RamSealedPacker
+public import PaperB.RamSealedOracleAssembly
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

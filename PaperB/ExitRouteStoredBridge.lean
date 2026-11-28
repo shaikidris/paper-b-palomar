@@ -1,4 +1,11 @@
-import PaperB.ExitPriorBase
+module
+
+public import PaperB.ExitPriorBase
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.JumpMapRoute.StoredExit.PriorBase
 

@@ -1,4 +1,11 @@
-import PaperB.ImmediateDominator
+module
+
+public import PaperB.ImmediateDominator
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

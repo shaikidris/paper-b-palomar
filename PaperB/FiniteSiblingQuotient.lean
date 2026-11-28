@@ -1,6 +1,13 @@
-import PaperB.SiblingEmissions
-import PaperB.QuotientArrays
-import PaperB.SiblingArcOwnership
+module
+
+public import PaperB.SiblingEmissions
+public import PaperB.QuotientArrays
+public import PaperB.SiblingArcOwnership
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

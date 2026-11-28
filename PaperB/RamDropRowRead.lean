@@ -1,6 +1,13 @@
-import PaperB.RamCanonicalDrops
-import PaperB.RamQuotientCopyOps
-import PaperB.StaticOccurrenceTree
+module
+
+public import PaperB.RamCanonicalDrops
+public import PaperB.RamQuotientCopyOps
+public import PaperB.StaticOccurrenceTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

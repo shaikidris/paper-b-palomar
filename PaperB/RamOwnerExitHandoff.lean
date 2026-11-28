@@ -1,5 +1,12 @@
-import PaperB.RamOwnerExitProducer
-import PaperB.RamOwnerIteration
+module
+
+public import PaperB.RamOwnerExitProducer
+public import PaperB.RamOwnerIteration
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

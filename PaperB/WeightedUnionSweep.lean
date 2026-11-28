@@ -1,5 +1,12 @@
-import PaperB.StaticReconstructionPath
-import PaperB.WeightedUnionStep
+module
+
+public import PaperB.StaticReconstructionPath
+public import PaperB.WeightedUnionStep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

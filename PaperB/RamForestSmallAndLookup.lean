@@ -1,6 +1,13 @@
-import PaperB.RamForestRawInterface
-import PaperB.SmallQuotient
-import PaperB.ForestOrderRank
+module
+
+public import PaperB.RamForestRawInterface
+public import PaperB.SmallQuotient
+public import PaperB.ForestOrderRank
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

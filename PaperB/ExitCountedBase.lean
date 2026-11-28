@@ -1,5 +1,12 @@
-import PaperB.ExitRawCallCounts
-import Lean
+module
+
+public import PaperB.ExitRawCallCounts
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

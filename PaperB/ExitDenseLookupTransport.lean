@@ -1,6 +1,13 @@
-import PaperB.ExitOrientedLookup
-import PaperB.DenseLabelledArcIso
-import PaperB.LabelledTransport
+module
+
+public import PaperB.ExitOrientedLookup
+public import PaperB.DenseLabelledArcIso
+public import PaperB.LabelledTransport
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.LabelledQuotient.LocalOrderedChecked
 

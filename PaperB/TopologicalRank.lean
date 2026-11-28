@@ -1,4 +1,11 @@
-import PaperB.DominatorTree
+module
+
+public import PaperB.DominatorTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

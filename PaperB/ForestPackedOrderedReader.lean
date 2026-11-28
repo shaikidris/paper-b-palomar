@@ -1,6 +1,13 @@
+module
+
 -- Save the supplied reader and packed-dictionary units under these module names.
-import PaperB.ForestOrderedReader
-import PaperB.ForestPackedOrderedSweep
+public import PaperB.ForestOrderedReader
+public import PaperB.ForestPackedOrderedSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

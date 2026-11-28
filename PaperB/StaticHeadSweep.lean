@@ -1,5 +1,12 @@
-import PaperB.StaticHeavyLCA
-import PaperB.HeavyChild
+module
+
+public import PaperB.StaticHeavyLCA
+public import PaperB.HeavyChild
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace StaticHeadSweep

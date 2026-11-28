@@ -1,5 +1,12 @@
-import PaperB.RamWeightedBuild
-import PaperB.RamTreeRecordBuild
+module
+
+public import PaperB.RamWeightedBuild
+public import PaperB.RamTreeRecordBuild
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

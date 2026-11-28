@@ -1,8 +1,15 @@
-import PaperB.ConcreteDomOps
+module
 
-import PaperB.DomBuildStep
-import PaperB.DomPredecessorFold
-import PaperB.ReachScan
+public import PaperB.ConcreteDomOps
+
+public import PaperB.DomBuildStep
+public import PaperB.DomPredecessorFold
+public import PaperB.ReachScan
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace EX15

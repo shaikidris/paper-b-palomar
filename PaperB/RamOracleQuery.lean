@@ -1,8 +1,15 @@
-import PaperB.RamOracleQueryParts
-import PaperB.OracleSealedIndexLayout
-import PaperB.SealedQueryRegisters
-import PaperB.ActualOnlineOracle
-import PaperB.ExitActualContract
+module
+
+public import PaperB.RamOracleQueryParts
+public import PaperB.OracleSealedIndexLayout
+public import PaperB.SealedQueryRegisters
+public import PaperB.ActualOnlineOracle
+public import PaperB.ExitActualContract
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

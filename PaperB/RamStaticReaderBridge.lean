@@ -1,9 +1,16 @@
-import PaperB.RamQuotientEmitter
-import PaperB.RamOracleQuery
-import PaperB.RamForestRawBuild
-import PaperB.ExitDenseLookupTransport
-import PaperB.KahnInverse
-import PaperB.DenseQuotientRows
+module
+
+public import PaperB.RamQuotientEmitter
+public import PaperB.RamOracleQuery
+public import PaperB.RamForestRawBuild
+public import PaperB.ExitDenseLookupTransport
+public import PaperB.KahnInverse
+public import PaperB.DenseQuotientRows
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

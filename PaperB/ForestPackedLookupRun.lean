@@ -1,6 +1,13 @@
-import PaperB.ForestPackedAfterHit
-import PaperB.RamPairHitRow
-import PaperB.ForestBuildPackedWords
+module
+
+public import PaperB.ForestPackedAfterHit
+public import PaperB.RamPairHitRow
+public import PaperB.ForestBuildPackedWords
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RetainedProperLoss
 

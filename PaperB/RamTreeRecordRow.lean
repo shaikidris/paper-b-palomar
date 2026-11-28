@@ -1,6 +1,13 @@
-import PaperB.RamLevelTableBuild
-import PaperB.RamForestDepthSeek
-import PaperB.RamEndpointSelect
+module
+
+public import PaperB.RamLevelTableBuild
+public import PaperB.RamForestDepthSeek
+public import PaperB.RamEndpointSelect
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

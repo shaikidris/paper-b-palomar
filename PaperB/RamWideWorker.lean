@@ -1,5 +1,12 @@
-import PaperB.RamWorkerReturn
-import PaperB.RamPlacedTrace
+module
+
+public import PaperB.RamWorkerReturn
+public import PaperB.RamPlacedTrace
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

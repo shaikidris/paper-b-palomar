@@ -1,4 +1,11 @@
-import Challenge
+module
+
+public import Challenge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace LabelledQuotient

@@ -1,6 +1,13 @@
-import PaperB.ForestIntegratedSiteToll
-import PaperB.OracleContract
-import PaperB.StaticGroupedTreeReader
+module
+
+public import PaperB.ForestIntegratedSiteToll
+public import PaperB.OracleContract
+public import PaperB.StaticGroupedTreeReader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

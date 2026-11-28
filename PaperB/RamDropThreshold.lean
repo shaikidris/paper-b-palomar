@@ -1,6 +1,13 @@
-import PaperB.RamWeightedCall
-import PaperB.RamCompare
-import PaperB.StaticDropChildren
+module
+
+public import PaperB.RamWeightedCall
+public import PaperB.RamCompare
+public import PaperB.StaticDropChildren
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

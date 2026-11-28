@@ -1,5 +1,12 @@
-import PaperB.RamSampledJumpTable
-import PaperB.RamLadderPacked
+module
+
+public import PaperB.RamSampledJumpTable
+public import PaperB.RamLadderPacked
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

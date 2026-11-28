@@ -1,6 +1,13 @@
-import PaperB.OriginalStaticFull
-import PaperB.StaticLinearHead
-import PaperB.ExitLCABridge
+module
+
+public import PaperB.OriginalStaticFull
+public import PaperB.StaticLinearHead
+public import PaperB.ExitLCABridge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.OriginalEntryInverse
 

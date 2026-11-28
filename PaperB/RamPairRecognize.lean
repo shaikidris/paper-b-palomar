@@ -1,6 +1,13 @@
-import PaperB.RamPairKey
-import PaperB.RamPairLabels
-import PaperB.RamPairKeyArgs
+module
+
+public import PaperB.RamPairKey
+public import PaperB.RamPairLabels
+public import PaperB.RamPairKeyArgs
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

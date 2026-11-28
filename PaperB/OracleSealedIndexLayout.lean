@@ -1,8 +1,15 @@
-import PaperB.OracleContract
-import PaperB.OraclePackedWidth
-import PaperB.RamProgram
-import PaperB.RamForestSmallAndLookup
-import PaperB.ExitSealedBase
+module
+
+public import PaperB.OracleContract
+public import PaperB.OraclePackedWidth
+public import PaperB.RamProgram
+public import PaperB.RamForestSmallAndLookup
+public import PaperB.ExitSealedBase
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

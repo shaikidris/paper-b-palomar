@@ -1,6 +1,13 @@
-import PaperB.RamForestRawInterface
-import PaperB.RamForestPackedFinish
-import PaperB.RamForestSmallAndLookup
+module
+
+public import PaperB.RamForestRawInterface
+public import PaperB.RamForestPackedFinish
+public import PaperB.RamForestSmallAndLookup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

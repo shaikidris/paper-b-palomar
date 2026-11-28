@@ -1,7 +1,14 @@
-import PaperB.RamProgram
-import PaperB.RamForestProgram
-import PaperB.RamForestRawBuild
-import PaperB.WordOps
+module
+
+public import PaperB.RamProgram
+public import PaperB.RamForestProgram
+public import PaperB.RamForestRawBuild
+public import PaperB.WordOps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,14 @@
-import PaperB.RamBuildPrefix
-import PaperB.RamQuotientEmitter
-import PaperB.RamFamilyForestLoop
-import PaperB.RamStaticReaderBridge
+module
+
+public import PaperB.RamBuildPrefix
+public import PaperB.RamQuotientEmitter
+public import PaperB.RamFamilyForestLoop
+public import PaperB.RamStaticReaderBridge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

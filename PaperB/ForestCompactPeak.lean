@@ -1,7 +1,14 @@
-import PaperB.ForestCompactFinishSpace
-import PaperB.ForestDictionaryCollectionSpace
-import PaperB.ForestInputPrepStorage
-import PaperB.ForestProbeWorkspace
+module
+
+public import PaperB.ForestCompactFinishSpace
+public import PaperB.ForestDictionaryCollectionSpace
+public import PaperB.ForestInputPrepStorage
+public import PaperB.ForestProbeWorkspace
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

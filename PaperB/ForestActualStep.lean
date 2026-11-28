@@ -1,9 +1,16 @@
-import PaperB.MeasuredCutRange
-import PaperB.ForestCompactFold
-import PaperB.ForestEndpoints
-import PaperB.ForestPreparedHead
-import PaperB.ForestWordLaws
-import PaperB.ForestCanonicalLaws
+module
+
+public import PaperB.MeasuredCutRange
+public import PaperB.ForestCompactFold
+public import PaperB.ForestEndpoints
+public import PaperB.ForestPreparedHead
+public import PaperB.ForestWordLaws
+public import PaperB.ForestCanonicalLaws
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- This module has not been compiler-checked: I do not have access to the
    PaperB sources or a Lean runtime here. -/

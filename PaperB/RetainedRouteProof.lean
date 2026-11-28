@@ -1,4 +1,11 @@
-import PaperB.OracleRuntimeProof
+module
+
+public import PaperB.OracleRuntimeProof
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX44
 open PaperB.Digraph PaperB.Digraph.EX44

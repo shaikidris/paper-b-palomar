@@ -1,4 +1,11 @@
-import PaperB.ForestHead
+module
+
+public import PaperB.ForestHead
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ForestHead
 

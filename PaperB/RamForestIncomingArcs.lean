@@ -1,6 +1,13 @@
-import PaperB.RamForestArcParents
-import PaperB.RamForestPackedFinish
-import PaperB.ForestIncomingRaw
+module
+
+public import PaperB.RamForestArcParents
+public import PaperB.RamForestPackedFinish
+public import PaperB.ForestIncomingRaw
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

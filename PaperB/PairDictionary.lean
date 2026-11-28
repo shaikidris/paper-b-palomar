@@ -1,4 +1,11 @@
-import PaperB.PairKeyMerge
+module
+
+public import PaperB.PairKeyMerge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Append after the supplied PaperB.PairLookup.KeyMerge namespace.
 namespace PaperB.PairLookup.KeyMerge

@@ -1,6 +1,12 @@
-import PaperB.RamTreeStaticBuild
-import PaperB.RamTreeEuler
+module
 
+public import PaperB.RamTreeStaticBuild
+public import PaperB.RamTreeEuler
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

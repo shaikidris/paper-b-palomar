@@ -1,4 +1,11 @@
-import PaperB.ExitParentEarlier
+module
+
+public import PaperB.ExitParentEarlier
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep.ChronologicalIndex
 

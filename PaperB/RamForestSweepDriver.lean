@@ -1,6 +1,13 @@
-import PaperB.RamForestSweepScan
-import PaperB.RamForestSweepInsert
-import PaperB.RamForestSweepSearch
+module
+
+public import PaperB.RamForestSweepScan
+public import PaperB.RamForestSweepInsert
+public import PaperB.RamForestSweepSearch
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

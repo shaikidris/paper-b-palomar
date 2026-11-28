@@ -1,5 +1,12 @@
-import PaperB.ExitEmbeddingAncestry
-import Lean
+module
+
+public import PaperB.ExitEmbeddingAncestry
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

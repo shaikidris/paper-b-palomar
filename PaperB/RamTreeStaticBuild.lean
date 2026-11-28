@@ -1,5 +1,12 @@
-import PaperB.RamTreeSourceDirectory
-import PaperB.RamStaticTreePacked
+module
+
+public import PaperB.RamTreeSourceDirectory
+public import PaperB.RamStaticTreePacked
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

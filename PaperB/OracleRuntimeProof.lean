@@ -1,6 +1,13 @@
-import PaperB.OracleRuntime
-import PaperB.LastExitPaper
-import PaperB.SimpleOracleCases
+module
+
+public import PaperB.OracleRuntime
+public import PaperB.LastExitPaper
+public import PaperB.SimpleOracleCases
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Append this block after the supplied runtime.
 namespace PaperB.EX44

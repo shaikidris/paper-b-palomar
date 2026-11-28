@@ -1,5 +1,12 @@
-import PaperB.JumpLCA
-import PaperB.Graph
+module
+
+public import PaperB.JumpLCA
+public import PaperB.Graph
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Place after the JumpForestCommonAncestor and reachable-predecessor declarations.
 namespace PaperB

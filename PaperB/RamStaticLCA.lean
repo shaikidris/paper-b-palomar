@@ -1,5 +1,12 @@
-import PaperB.RamProgram
-import PaperB.StaticHeavyLCA
+module
+
+public import PaperB.RamProgram
+public import PaperB.StaticHeavyLCA
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX53
 

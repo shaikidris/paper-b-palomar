@@ -1,13 +1,20 @@
-import PaperB.RamStaticLCA
-import PaperB.RamChildRow
-import PaperB.RamPairHitRow
-import PaperB.RamKnownNodeCheck
-import PaperB.RamExitEval
-import PaperB.RamIntervalGuard
-import PaperB.RamPairGuard
-import PaperB.RamSealedTranslation
-import PaperB.OracleSealedIndexLayout
-import PaperB.SealedQueryRegisters
+module
+
+public import PaperB.RamStaticLCA
+public import PaperB.RamChildRow
+public import PaperB.RamPairHitRow
+public import PaperB.RamKnownNodeCheck
+public import PaperB.RamExitEval
+public import PaperB.RamIntervalGuard
+public import PaperB.RamPairGuard
+public import PaperB.RamSealedTranslation
+public import PaperB.OracleSealedIndexLayout
+public import PaperB.SealedQueryRegisters
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

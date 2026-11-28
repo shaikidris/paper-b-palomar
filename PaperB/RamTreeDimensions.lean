@@ -1,5 +1,12 @@
-import PaperB.RamStaticTreeBanks
-import PaperB.RamLayoutCounter
+module
+
+public import PaperB.RamStaticTreeBanks
+public import PaperB.RamLayoutCounter
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

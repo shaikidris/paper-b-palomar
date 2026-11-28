@@ -1,4 +1,11 @@
-import PaperB.ForestReady
+module
+
+public import PaperB.ForestReady
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Place this after the supplied declarations in the same module.

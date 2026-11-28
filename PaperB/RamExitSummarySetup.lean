@@ -1,8 +1,15 @@
-import PaperB.ExitActualContract
-import PaperB.RamForestPhaseLink
-import PaperB.RamForestIncomingArcs
-import PaperB.ForestPreparedBuild
-import PaperB.OracleContract
+module
+
+public import PaperB.ExitActualContract
+public import PaperB.RamForestPhaseLink
+public import PaperB.RamForestIncomingArcs
+public import PaperB.ForestPreparedBuild
+public import PaperB.OracleContract
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

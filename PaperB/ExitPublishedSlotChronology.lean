@@ -1,4 +1,11 @@
-import PaperB.ExitPhysicalPrefixLive
+module
+
+public import PaperB.ExitPhysicalPrefixLive
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open PaperB
 open PaperB.Jumps

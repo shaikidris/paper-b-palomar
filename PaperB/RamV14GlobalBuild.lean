@@ -1,17 +1,24 @@
-import PaperB.RamV14Contract
-import PaperB.RamV14QueryDispatch
-import PaperB.RamV14GlobalRedirect
-import PaperB.RamV14GlobalPack
-import PaperB.RamReducibleFilter
-import PaperB.RamDagReachKahn
-import PaperB.RamGlobalStaticTree
-import PaperB.RamPrefixAndForestLoop
-import PaperB.RamQuotientEmitter
-import PaperB.RamFamilyForestLoop
-import PaperB.RamSealedIndexShift
-import PaperB.RamSealedOracleObservation
-import PaperB.RamDataSliceAdapter
-import PaperB.RamWorkerHaltPC
+module
+
+public import PaperB.RamV14Contract
+public import PaperB.RamV14QueryDispatch
+public import PaperB.RamV14GlobalRedirect
+public import PaperB.RamV14GlobalPack
+public import PaperB.RamReducibleFilter
+public import PaperB.RamDagReachKahn
+public import PaperB.RamGlobalStaticTree
+public import PaperB.RamPrefixAndForestLoop
+public import PaperB.RamQuotientEmitter
+public import PaperB.RamFamilyForestLoop
+public import PaperB.RamSealedIndexShift
+public import PaperB.RamSealedOracleObservation
+public import PaperB.RamDataSliceAdapter
+public import PaperB.RamWorkerHaltPC
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

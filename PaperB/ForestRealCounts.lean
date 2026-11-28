@@ -1,6 +1,13 @@
-import PaperB.ForestActualFull
-import PaperB.ForestTopologicalTotal
-import PaperB.ForestSiteDepth
+module
+
+public import PaperB.ForestActualFull
+public import PaperB.ForestTopologicalTotal
+public import PaperB.ForestSiteDepth
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep
 

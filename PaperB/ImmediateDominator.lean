@@ -1,6 +1,13 @@
+module
+
 -- Lean v4.35.0-rc3
-import Std
-import PaperB.DominatorChain
+public import Std
+public import PaperB.DominatorChain
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

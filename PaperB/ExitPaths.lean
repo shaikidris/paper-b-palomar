@@ -1,4 +1,11 @@
-import PaperB.Spec
+module
+
+public import PaperB.Spec
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Exit-transfer steps on a supplied labelled graph, with the required surviving paths explicit. -/
 

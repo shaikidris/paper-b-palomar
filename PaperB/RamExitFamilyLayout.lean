@@ -1,6 +1,13 @@
-import PaperB.RamPrefixAndForestLoop
-import PaperB.RamExitSummaryBuild
-import PaperB.RamSealedPacker
+module
+
+public import PaperB.RamPrefixAndForestLoop
+public import PaperB.RamExitSummaryBuild
+public import PaperB.RamSealedPacker
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.RamLadderRow
-import PaperB.StaticLadderPacking
+module
+
+public import PaperB.RamLadderRow
+public import PaperB.StaticLadderPacking
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

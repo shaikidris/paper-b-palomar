@@ -1,4 +1,11 @@
-import PaperB.Graph
+module
+
+public import PaperB.Graph
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Append after the supplied Digraph definitions.
 namespace PaperB.Digraph

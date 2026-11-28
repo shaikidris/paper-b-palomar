@@ -1,8 +1,15 @@
-import PaperB.ForestOrderRank
-import PaperB.ForestNumericSweepSpace
-import PaperB.ForestPreparationWork
-import PaperB.ForestInitialCharges
-import PaperB.ForestPackingVisits
+module
+
+public import PaperB.ForestOrderRank
+public import PaperB.ForestNumericSweepSpace
+public import PaperB.ForestPreparationWork
+public import PaperB.ForestInitialCharges
+public import PaperB.ForestPackingVisits
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

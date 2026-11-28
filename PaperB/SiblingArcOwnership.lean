@@ -1,4 +1,11 @@
-import PaperB.SiblingBlockSystem
+module
+
+public import PaperB.SiblingBlockSystem
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace Digraph

@@ -1,7 +1,14 @@
-import PaperB.ExitPriorBase
-import PaperB.ExitPhysicalOneSlot
-import PaperB.ExitArraySweep
-import PaperB.StaticHeadSweep
+module
+
+public import PaperB.ExitPriorBase
+public import PaperB.ExitPhysicalOneSlot
+public import PaperB.ExitArraySweep
+public import PaperB.StaticHeadSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Replacement for `PaperB/ExitPartialOccupancy.lean`.
 The packed invariant implies the decoded invariant. Both use the same

@@ -1,6 +1,13 @@
-import PaperB.StaticForestPair
-import PaperB.StaticEndpointDrops
-import PaperB.StaticDropRange
+module
+
+public import PaperB.StaticForestPair
+public import PaperB.StaticEndpointDrops
+public import PaperB.StaticDropRange
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

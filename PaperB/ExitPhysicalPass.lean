@@ -1,4 +1,11 @@
-import PaperB.ExitPhysicalOneSlot
+module
+
+public import PaperB.ExitPhysicalOneSlot
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitPhysicalPass
 

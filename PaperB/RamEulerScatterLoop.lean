@@ -1,7 +1,14 @@
-import PaperB.RamEulerScatterRow
-import PaperB.RamForestSweepBase
-import PaperB.PackedStaticLayout
-import PaperB.RamForestPhaseLink
+module
+
+public import PaperB.RamEulerScatterRow
+public import PaperB.RamForestSweepBase
+public import PaperB.PackedStaticLayout
+public import PaperB.RamForestPhaseLink
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

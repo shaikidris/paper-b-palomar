@@ -1,5 +1,12 @@
-import PaperB.RamForestProgram
-import PaperB.Jumps
+module
+
+public import PaperB.RamForestProgram
+public import PaperB.Jumps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

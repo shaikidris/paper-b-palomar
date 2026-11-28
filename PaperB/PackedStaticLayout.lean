@@ -1,5 +1,12 @@
-import PaperB.ForestLayoutRefine
-import PaperB.StaticHeadSweep
+module
+
+public import PaperB.ForestLayoutRefine
+public import PaperB.StaticHeadSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.PackedStaticLayout
 

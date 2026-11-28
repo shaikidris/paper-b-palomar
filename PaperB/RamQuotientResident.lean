@@ -1,5 +1,12 @@
-import PaperB.RamPairQuerySetup
-import PaperB.RamQuotientDirectory
+module
+
+public import PaperB.RamPairQuerySetup
+public import PaperB.RamQuotientDirectory
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

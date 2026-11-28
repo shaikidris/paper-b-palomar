@@ -1,5 +1,12 @@
-import PaperB.RamCanonicalDrops
-import PaperB.StaticForestPair
+module
+
+public import PaperB.RamCanonicalDrops
+public import PaperB.StaticForestPair
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

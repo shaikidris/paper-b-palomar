@@ -1,6 +1,13 @@
-import PaperB.ForestActualFull
-import PaperB.ForestPhysicalIntervals
-import PaperB.ForestPhysicalReflection
+module
+
+public import PaperB.ForestActualFull
+public import PaperB.ForestPhysicalIntervals
+public import PaperB.ForestPhysicalReflection
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 open _root_.EX24 _root_.EX24.PreStep _root_.EX24.PreparedSweep

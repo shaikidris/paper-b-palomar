@@ -1,8 +1,15 @@
+module
+
 -- PaperB/FiniteSiblingFlat.lean
 -- Repository lean-toolchain: leanprover/lean4:v4.35.0-rc3
 
-import PaperB.FiniteSiblingQuotient
-import PaperB.Exit
+public import PaperB.FiniteSiblingQuotient
+public import PaperB.Exit
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

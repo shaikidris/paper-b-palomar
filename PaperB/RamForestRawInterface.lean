@@ -1,8 +1,15 @@
-import PaperB.RamForestPackedFinish
-import PaperB.RamForestDistinctRow
-import PaperB.RamForestDepthSeek
-import PaperB.RamForestOrderRank
-import PaperB.ForestIncomingRaw
+module
+
+public import PaperB.RamForestPackedFinish
+public import PaperB.RamForestDistinctRow
+public import PaperB.RamForestDepthSeek
+public import PaperB.RamForestOrderRank
+public import PaperB.ForestIncomingRaw
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import PaperB.RamOccurrenceWeights
+module
+
+public import PaperB.RamOccurrenceWeights
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open PaperB PaperB.StaticLookup PaperB.RamProgram PaperB.RamProgram.FixedROM
 open PaperB.RamForestProgram (layout)

@@ -1,7 +1,14 @@
-import PaperB.RamDagReachKahn
-import PaperB.ActualOnlineOracle
-import PaperB.DenseLabelledArcIso
-import PaperB.RamForestRawInterface
+module
+
+public import PaperB.RamDagReachKahn
+public import PaperB.ActualOnlineOracle
+public import PaperB.DenseLabelledArcIso
+public import PaperB.RamForestRawInterface
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

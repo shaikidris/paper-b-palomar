@@ -1,4 +1,11 @@
-import PaperB.ForestEventChronology
+module
+
+public import PaperB.ForestEventChronology
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep.ChronologicalIndex
 

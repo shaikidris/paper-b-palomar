@@ -1,5 +1,12 @@
-import PaperB.ForestPreparedBuild
-import PaperB.ForestPackedMembership
+module
+
+public import PaperB.ForestPreparedBuild
+public import PaperB.ForestPackedMembership
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ForestPreparedBuild
 

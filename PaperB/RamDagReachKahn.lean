@@ -1,5 +1,12 @@
-import PaperB.RamDagReachSetup
-import PaperB.ReachScan
+module
+
+public import PaperB.RamDagReachSetup
+public import PaperB.ReachScan
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

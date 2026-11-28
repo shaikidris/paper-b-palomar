@@ -1,5 +1,12 @@
-import PaperB.DenseArcRecode
-import PaperB.ActualSiblingEmitter
+module
+
+public import PaperB.DenseArcRecode
+public import PaperB.ActualSiblingEmitter
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

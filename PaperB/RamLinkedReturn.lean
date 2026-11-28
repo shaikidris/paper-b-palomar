@@ -1,4 +1,11 @@
-import PaperB.RamWorkerReturn
+module
+
+public import PaperB.RamWorkerReturn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamProgram
 

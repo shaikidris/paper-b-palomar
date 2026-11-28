@@ -1,7 +1,14 @@
-import PaperB.StaticBlockMinimum
-import PaperB.RamForestSweepBase
-import PaperB.RamForestPhaseLink
-import PaperB.RamDepthSeekFrame
+module
+
+public import PaperB.StaticBlockMinimum
+public import PaperB.RamForestSweepBase
+public import PaperB.RamForestPhaseLink
+public import PaperB.RamDepthSeekFrame
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

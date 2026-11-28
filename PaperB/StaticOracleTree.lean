@@ -1,6 +1,13 @@
-import PaperB.DomFromOriginal
-import PaperB.StaticFromDominators
-import PaperB.StaticTreeReader
+module
+
+public import PaperB.DomFromOriginal
+public import PaperB.StaticFromDominators
+public import PaperB.StaticTreeReader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

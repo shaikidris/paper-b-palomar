@@ -1,11 +1,18 @@
-import PaperB.RamDomBuild
-import PaperB.RamForestPhaseLink
-import PaperB.RamForestDegreeInit
-import PaperB.RamForestHistogram
-import PaperB.RamForestCsrOffsets
-import PaperB.RamForestScatter
-import PaperB.RamForestWriteback
-import PaperB.StaticTreeReader
+module
+
+public import PaperB.RamDomBuild
+public import PaperB.RamForestPhaseLink
+public import PaperB.RamForestDegreeInit
+public import PaperB.RamForestHistogram
+public import PaperB.RamForestCsrOffsets
+public import PaperB.RamForestScatter
+public import PaperB.RamForestWriteback
+public import PaperB.StaticTreeReader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

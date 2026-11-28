@@ -1,6 +1,13 @@
-import PaperB.RamEndpointScan
-import PaperB.RamForestColumns
-import PaperB.StaticBirthDepth
+module
+
+public import PaperB.RamEndpointScan
+public import PaperB.RamForestColumns
+public import PaperB.StaticBirthDepth
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,5 +1,12 @@
-import PaperB.RamProgram
-import Lean.Elab.Tactic.Omega
+module
+
+public import PaperB.RamProgram
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamProgram
 

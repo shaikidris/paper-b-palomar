@@ -1,5 +1,12 @@
-import PaperB.ForestCompactFold
-import PaperB.ForestExactDictionary
+module
+
+public import PaperB.ForestCompactFold
+public import PaperB.ForestExactDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep
 open PaperB PaperB.ForestHead PaperB.LabelledQuotient PaperB.PairLookup

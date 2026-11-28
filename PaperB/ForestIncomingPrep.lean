@@ -1,6 +1,13 @@
-import PaperB.ForestIncomingRaw
-import PaperB.ForestIncomingEpoch
-import PaperB.ForestExactDictionary
+module
+
+public import PaperB.ForestIncomingRaw
+public import PaperB.ForestIncomingEpoch
+public import PaperB.ForestExactDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

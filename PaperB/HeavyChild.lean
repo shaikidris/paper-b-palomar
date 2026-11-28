@@ -1,5 +1,12 @@
-import PaperB.ForestIntervals
-import Lean
+module
+
+public import PaperB.ForestIntervals
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace ForestHeavyPath
 

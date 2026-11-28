@@ -1,9 +1,16 @@
-import PaperB.ForestFastOrderedReader
-import PaperB.ForestRealCounts
-import PaperB.ForestOrderedReadBound
-import PaperB.ForestLookupTolls
-import PaperB.ForestPreparedBuild
-import PaperB.ForestExactDictionary
+module
+
+public import PaperB.ForestFastOrderedReader
+public import PaperB.ForestRealCounts
+public import PaperB.ForestOrderedReadBound
+public import PaperB.ForestLookupTolls
+public import PaperB.ForestPreparedBuild
+public import PaperB.ForestExactDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 

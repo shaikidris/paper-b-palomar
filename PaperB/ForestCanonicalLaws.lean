@@ -1,5 +1,12 @@
-import PaperB.ForestReady
-import Lean
+module
+
+public import PaperB.ForestReady
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

@@ -1,5 +1,12 @@
-import PaperB.ForestEventChronology
-import PaperB.ForestActualFull
+module
+
+public import PaperB.ForestEventChronology
+public import PaperB.ForestActualFull
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

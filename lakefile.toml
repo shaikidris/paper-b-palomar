@@ -552,6 +552,7 @@ needs = ["ProofStage21"]
 [[lean_lib]]
 name = "ProofStage23"
 roots = [
+  "PaperB.RamFamilyForestLoopProgram",
   "PaperB.RamFamilyForestLoop",
 ]
 needs = ["ProofStage22"]
@@ -877,6 +878,7 @@ name = "V14OwnerFamily"
 roots = [
   "PaperB.RamDomEuler",
   "PaperB.RamGlobalStaticTree",
+  "PaperB.RamOwnerFamilyLoopParts",
   "PaperB.RamOwnerFamilyLoop",
   "PaperB.RamReducibleDFS",
   "PaperB.RamReducibleFilter",

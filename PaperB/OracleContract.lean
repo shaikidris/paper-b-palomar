@@ -1,5 +1,12 @@
+module
+
 -- lean-toolchain: leanprover/lean4:v4.35.0-rc3
-import Challenge
+public import Challenge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! File: PaperB/OracleContract.lean -/
 namespace PaperB.OracleContract

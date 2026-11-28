@@ -1,5 +1,12 @@
-import PaperB.ExitRawIncoming
-import PaperB.ExitPackedRuntime -- Only needed for the installer block below.
+module
+
+public import PaperB.ExitRawIncoming
+public import PaperB.ExitPackedRuntime -- Only needed for the installer block below.
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.BuiltExit.RawIncoming
 

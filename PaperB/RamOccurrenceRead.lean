@@ -1,6 +1,13 @@
-import PaperB.RamOccurrenceBase
-import PaperB.RamOccurrenceBoard
-import PaperB.RamOccurrenceExtrema
+module
+
+public import PaperB.RamOccurrenceBase
+public import PaperB.RamOccurrenceBoard
+public import PaperB.RamOccurrenceExtrema
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

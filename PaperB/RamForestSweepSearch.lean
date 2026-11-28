@@ -1,5 +1,12 @@
-import PaperB.RamForestSweepProbe
-import PaperB.RamForestCutoffSweep
+module
+
+public import PaperB.RamForestSweepProbe
+public import PaperB.RamForestCutoffSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

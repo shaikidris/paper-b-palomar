@@ -1,5 +1,12 @@
-import PaperB.StaticReconstruction
-import PaperB.RamForestDictSort
+module
+
+public import PaperB.StaticReconstruction
+public import PaperB.RamForestDictSort
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

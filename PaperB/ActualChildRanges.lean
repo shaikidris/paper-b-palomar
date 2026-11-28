@@ -1,5 +1,12 @@
-import PaperB.PackedStaticLayout
-import PaperB.StaticChildLookup
+module
+
+public import PaperB.PackedStaticLayout
+public import PaperB.StaticChildLookup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open PaperB PaperB.LabelledQuotient PaperB.ForestLayout
 

@@ -1,4 +1,11 @@
-import PaperB.ReachScan
+module
+
+public import PaperB.ReachScan
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace Digraph

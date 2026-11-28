@@ -1,7 +1,14 @@
-import PaperB.RamOwnerPackedForest
-import PaperB.RamOwnerExitSlice
-import PaperB.RamOwnerPrefixSources
-import PaperB.RamOwnerReturn
+module
+
+public import PaperB.RamOwnerPackedForest
+public import PaperB.RamOwnerExitSlice
+public import PaperB.RamOwnerPrefixSources
+public import PaperB.RamOwnerReturn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import Challenge
+module
+
+public import Challenge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Path operations, repeated failures, and direct labelled exits. -/
 

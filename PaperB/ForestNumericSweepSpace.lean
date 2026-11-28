@@ -1,5 +1,12 @@
-import PaperB.ForestSweepStorage
-import PaperB.ForestPhaseBudget
+module
+
+public import PaperB.ForestSweepStorage
+public import PaperB.ForestPhaseBudget
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 

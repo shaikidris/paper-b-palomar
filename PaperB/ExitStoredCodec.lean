@@ -1,5 +1,12 @@
-import PaperB.JumpMapFold
-import PaperB.ExitMapRetention
+module
+
+public import PaperB.JumpMapFold
+public import PaperB.ExitMapRetention
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.StoredPacking
 

@@ -1,6 +1,13 @@
+module
+
 /- lean-toolchain: leanprover/lean4:v4.35.0-rc3 (bundled Std) -/
-import PaperB.SiblingPartition
-import Std
+public import PaperB.SiblingPartition
+public import Std
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

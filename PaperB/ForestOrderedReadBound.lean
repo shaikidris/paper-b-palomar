@@ -1,5 +1,12 @@
-import PaperB.ForestPackedReadSum
-import PaperB.ForestRealCounts
+module
+
+public import PaperB.ForestPackedReadSum
+public import PaperB.ForestRealCounts
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX24.PreparedSweep
 

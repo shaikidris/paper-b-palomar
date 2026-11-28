@@ -1,4 +1,11 @@
-import PaperB.RamProgram
+module
+
+public import PaperB.RamProgram
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- Append after the supplied RAM definitions, in the same enclosing namespace.
    This fragment checks r1 (first failed ID) against r3 (target ID).

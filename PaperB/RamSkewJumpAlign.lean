@@ -1,5 +1,12 @@
-import PaperB.RamDepthSeekFrame
-import PaperB.RamSkewJumpClimb
+module
+
+public import PaperB.RamDepthSeekFrame
+public import PaperB.RamSkewJumpClimb
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.ExitSingleMap
-import PaperB.ExitStoredWrite
+module
+
+public import PaperB.ExitSingleMap
+public import PaperB.ExitStoredWrite
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

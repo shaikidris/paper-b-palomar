@@ -1,5 +1,13 @@
-import PaperB.ForestMeasuredWork
-import PaperB.ForestPhysicalReflection
+module
+
+public import PaperB.ForestMeasuredWork
+public import PaperB.ForestPhysicalReflection
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+
 /- Place after the PreparedSweep and ForestMeasuredWork declarations, with
    their existing imports. This proves the local SiteOK obligation and its
    uniform bound; it does not assert propagation through the whole Trace. -/

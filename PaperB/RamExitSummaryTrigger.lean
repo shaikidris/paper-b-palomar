@@ -1,4 +1,11 @@
-import PaperB.RamExitSummaryStage1
+module
+
+public import PaperB.RamExitSummaryStage1
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

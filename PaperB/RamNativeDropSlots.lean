@@ -1,6 +1,13 @@
-import PaperB.EndpointDropPath
-import PaperB.RamDropSlotSelect
-import PaperB.PackedDropChildren
+module
+
+public import PaperB.EndpointDropPath
+public import PaperB.RamDropSlotSelect
+public import PaperB.PackedDropChildren
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option maxRecDepth 4096
 

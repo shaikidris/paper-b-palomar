@@ -1,4 +1,11 @@
-import PaperB.ForestPackedProbe
+module
+
+public import PaperB.ForestPackedProbe
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.LabelledQuotient.ForestPackedSearch
 

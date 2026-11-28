@@ -1,8 +1,15 @@
-import PaperB.SealedBuild
-import PaperB.OracleSealedIndexLayout
-import PaperB.RamFamilyForestLoop
-import PaperB.RamStaticReaderBridge
-import PaperB.RamBuildPrefix
+module
+
+public import PaperB.SealedBuild
+public import PaperB.OracleSealedIndexLayout
+public import PaperB.RamFamilyForestLoop
+public import PaperB.RamStaticReaderBridge
+public import PaperB.RamBuildPrefix
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

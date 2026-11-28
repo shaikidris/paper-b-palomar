@@ -1,5 +1,12 @@
-import PaperB.StaticOracleTree
-import PaperB.GlobalSiblingEmitter
+module
+
+public import PaperB.StaticOracleTree
+public import PaperB.GlobalSiblingEmitter
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

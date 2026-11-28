@@ -1,5 +1,12 @@
-import PaperB.StaticReconstruction
-import PaperB.StaticDropRange
+module
+
+public import PaperB.StaticReconstruction
+public import PaperB.StaticDropRange
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

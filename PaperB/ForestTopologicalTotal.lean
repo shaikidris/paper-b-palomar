@@ -1,5 +1,12 @@
-import PaperB.ForestActualStep
-import PaperB.ForestExactDictionary
+module
+
+public import PaperB.ForestActualStep
+public import PaperB.ForestExactDictionary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open PaperB PaperB.ForestHead
 

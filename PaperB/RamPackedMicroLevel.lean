@@ -1,6 +1,13 @@
-import PaperB.StaticMicroLevel
-import PaperB.RamPackedMicroMinimum
-import PaperB.RamForestSweepBase
+module
+
+public import PaperB.StaticMicroLevel
+public import PaperB.RamPackedMicroMinimum
+public import PaperB.RamForestSweepBase
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

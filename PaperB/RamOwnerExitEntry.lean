@@ -1,6 +1,13 @@
-import PaperB.RamOwnerSourceCopy
-import PaperB.RamOwnerExitSlice
-import PaperB.RamOwnerCallEntry
+module
+
+public import PaperB.RamOwnerSourceCopy
+public import PaperB.RamOwnerExitSlice
+public import PaperB.RamOwnerCallEntry
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.StaticChildLookup
-import PaperB.RamSearchCorrect
+module
+
+public import PaperB.StaticChildLookup
+public import PaperB.RamSearchCorrect
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamProgram.Predecessor.ChildRow
 open PaperB.Machine (Word)

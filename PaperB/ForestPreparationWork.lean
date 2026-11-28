@@ -1,4 +1,11 @@
-import PaperB.ForestInputPrepStorage
+module
+
+public import PaperB.ForestInputPrepStorage
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- Append at file scope after the preparation declarations.
 namespace PaperB.PreparationWorkChecks

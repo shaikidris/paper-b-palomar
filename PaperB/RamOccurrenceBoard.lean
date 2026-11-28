@@ -1,5 +1,12 @@
-import PaperB.RamDropControlSetup
-import PaperB.RamDecodeDropSetup
+module
+
+public import PaperB.RamDropControlSetup
+public import PaperB.RamDecodeDropSetup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

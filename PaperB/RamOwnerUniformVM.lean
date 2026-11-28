@@ -1,7 +1,14 @@
-import Lean
-import PaperB.RamOwnerUniformQuery
-import PaperB.RamOwnerRetainedCertificate
-import PaperB.RamV14QueryDispatch
+module
+
+public import Lean
+public import PaperB.RamOwnerUniformQuery
+public import PaperB.RamOwnerRetainedCertificate
+public import PaperB.RamV14QueryDispatch
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

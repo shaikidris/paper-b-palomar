@@ -1,6 +1,13 @@
-import PaperB.DecreasingDAG
-import PaperB.Kahn
-import Lean
+module
+
+public import PaperB.DecreasingDAG
+public import PaperB.Kahn
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace KahnDecreasing

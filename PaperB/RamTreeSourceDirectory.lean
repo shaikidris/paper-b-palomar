@@ -1,5 +1,12 @@
-import PaperB.RamTreeTraversal
-import PaperB.RamStaticTreeFinish
+module
+
+public import PaperB.RamTreeTraversal
+public import PaperB.RamStaticTreeFinish
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

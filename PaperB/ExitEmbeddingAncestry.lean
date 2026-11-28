@@ -1,5 +1,12 @@
-import PaperB.ForestReady
-import PaperB.ExitPublishedSlotChronology
+module
+
+public import PaperB.ForestReady
+public import PaperB.ExitPublishedSlotChronology
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 open PaperB PaperB.ForestHead PaperB.PairLookup PaperB.LabelledQuotient
 

@@ -1,5 +1,12 @@
-import PaperB.CommonAncestorSearch
-import PaperB.Jumps
+module
+
+public import PaperB.CommonAncestorSearch
+public import PaperB.Jumps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.JumpForestCommonAncestor
 

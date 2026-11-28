@@ -1,4 +1,11 @@
-import PaperB.ForestOrderedReader
+module
+
+public import PaperB.ForestOrderedReader
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 

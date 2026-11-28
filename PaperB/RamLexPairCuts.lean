@@ -1,4 +1,11 @@
-import PaperB.PairLookup
+module
+
+public import PaperB.PairLookup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.PairLookup.ColumnReduction
 

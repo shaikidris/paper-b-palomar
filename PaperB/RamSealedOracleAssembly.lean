@@ -1,11 +1,18 @@
-import PaperB.SealedBuild
-import PaperB.OracleContract
-import PaperB.OracleSealedIndexLayout
-import PaperB.RamDagReachSetup
-import PaperB.RamPrefixAndForestLoop
-import PaperB.RamExitFamilyInduction
-import PaperB.RamSealedPacker
-import PaperB.RamOracleQuery
+module
+
+public import PaperB.SealedBuild
+public import PaperB.OracleContract
+public import PaperB.OracleSealedIndexLayout
+public import PaperB.RamDagReachSetup
+public import PaperB.RamPrefixAndForestLoop
+public import PaperB.RamExitFamilyInduction
+public import PaperB.RamSealedPacker
+public import PaperB.RamOracleQuery
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option linter.unusedVariables false

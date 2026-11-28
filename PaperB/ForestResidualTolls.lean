@@ -1,6 +1,13 @@
-import PaperB.ForestRealCounts
-import PaperB.ForestInstallCapacity
-import Lean
+module
+
+public import PaperB.ForestRealCounts
+public import PaperB.ForestInstallCapacity
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

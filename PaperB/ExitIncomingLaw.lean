@@ -1,6 +1,13 @@
-import PaperB.ExitConcreteDepthContract
-import PaperB.ExitRawIncoming
-import PaperB.GenericRawExitModel
+module
+
+public import PaperB.ExitConcreteDepthContract
+public import PaperB.ExitRawIncoming
+public import PaperB.GenericRawExitModel
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.BuiltExit.PackedRuntime.DirectIntegration
 

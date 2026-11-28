@@ -1,4 +1,11 @@
-import PaperB.PackedStaticLayout
+module
+
+public import PaperB.PackedStaticLayout
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.StaticLinearHead
 

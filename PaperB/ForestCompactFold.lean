@@ -1,10 +1,17 @@
-import PaperB.ForestPreparedHead
-import PaperB.ForestEndpoints
-import PaperB.ForestWordLaws
+module
 
-import PaperB.ForestPreparedHead
-import PaperB.ForestEndpoints
-import PaperB.ForestWordLaws
+public import PaperB.ForestPreparedHead
+public import PaperB.ForestEndpoints
+public import PaperB.ForestWordLaws
+
+public import PaperB.ForestPreparedHead
+public import PaperB.ForestEndpoints
+public import PaperB.ForestWordLaws
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

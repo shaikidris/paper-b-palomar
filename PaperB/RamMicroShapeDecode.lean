@@ -1,5 +1,12 @@
-import PaperB.RamMicroMinimumRow
-import PaperB.RamDepthSeekFrame
+module
+
+public import PaperB.RamMicroMinimumRow
+public import PaperB.RamDepthSeekFrame
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

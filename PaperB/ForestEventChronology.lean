@@ -1,4 +1,11 @@
-import PaperB.ForestTopologicalTotal
+module
+
+public import PaperB.ForestTopologicalTotal
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Append after the supplied EX24 source. The two source interfaces are

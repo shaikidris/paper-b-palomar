@@ -1,7 +1,14 @@
-import PaperB.ForestRetainedFieldBounds
-import PaperB.ForestBackWords
-import PaperB.FlatPairDictionary
-import Lean
+module
+
+public import PaperB.ForestRetainedFieldBounds
+public import PaperB.ForestBackWords
+public import PaperB.FlatPairDictionary
+public import Lean
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

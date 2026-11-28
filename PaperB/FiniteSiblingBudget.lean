@@ -1,6 +1,13 @@
-import PaperB.FiniteSiblingFlat
-import PaperB.QuotientArrayCounts
-import PaperB.QuotientBudget
+module
+
+public import PaperB.FiniteSiblingFlat
+public import PaperB.QuotientArrayCounts
+public import PaperB.QuotientBudget
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

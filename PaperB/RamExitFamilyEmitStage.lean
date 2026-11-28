@@ -1,5 +1,12 @@
-import PaperB.RamExitFamilyCopies
-import PaperB.RamExitFamilyProgram
+module
+
+public import PaperB.RamExitFamilyCopies
+public import PaperB.RamExitFamilyProgram
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option maxRecDepth 1024

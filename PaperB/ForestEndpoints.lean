@@ -1,4 +1,11 @@
-import PaperB.ForestEmbeddingStep
+module
+
+public import PaperB.ForestEmbeddingStep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Endpoint facts for the measured forest step and its installation. -/
 

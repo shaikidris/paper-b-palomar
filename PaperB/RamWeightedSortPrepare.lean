@@ -1,8 +1,15 @@
-import PaperB.RamWeightedSort
-import PaperB.RamCountLoop
-import PaperB.RamLayoutStraight
-import PaperB.RamEndpointSelect
-import PaperB.RamLevelTableBuild
+module
+
+public import PaperB.RamWeightedSort
+public import PaperB.RamCountLoop
+public import PaperB.RamLayoutStraight
+public import PaperB.RamEndpointSelect
+public import PaperB.RamLevelTableBuild
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

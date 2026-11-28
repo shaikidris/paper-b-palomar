@@ -1,5 +1,12 @@
-import PaperB.StaticEulerLCA
-import PaperB.ForestLayoutRefine
+module
+
+public import PaperB.StaticEulerLCA
+public import PaperB.ForestLayoutRefine
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

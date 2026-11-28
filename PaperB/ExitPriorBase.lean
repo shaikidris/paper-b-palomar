@@ -1,5 +1,12 @@
-import PaperB.ExitWordArrayQuery
-import PaperB.ExitKernels
+module
+
+public import PaperB.ExitWordArrayQuery
+public import PaperB.ExitKernels
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.JumpMapRoute.StoredExit.PriorBase
 

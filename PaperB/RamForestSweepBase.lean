@@ -1,5 +1,12 @@
-import PaperB.RamForestDictSort
-import PaperB.RamLinkedReturn
+module
+
+public import PaperB.RamForestDictSort
+public import PaperB.RamLinkedReturn
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

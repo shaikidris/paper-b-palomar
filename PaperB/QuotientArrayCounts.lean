@@ -1,5 +1,12 @@
-import PaperB.QuotientArrays
-import PaperB.QuotientBudget
+module
+
+public import PaperB.QuotientArrays
+public import PaperB.QuotientBudget
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 

@@ -1,8 +1,15 @@
-import PaperB.RamProgram
-import PaperB.RamForestStack
-import PaperB.RamForestDispatch
-import PaperB.RamPushChildRow
-import PaperB.RamForestDriverCost
+module
+
+public import PaperB.RamProgram
+public import PaperB.RamForestStack
+public import PaperB.RamForestDispatch
+public import PaperB.RamPushChildRow
+public import PaperB.RamForestDriverCost
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

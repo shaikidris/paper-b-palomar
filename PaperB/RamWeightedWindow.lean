@@ -1,6 +1,13 @@
-import PaperB.RamReadWindow
-import PaperB.RamWeightedQuotientBuild
-import PaperB.RamWeightedStaticQuery
+module
+
+public import PaperB.RamReadWindow
+public import PaperB.RamWeightedQuotientBuild
+public import PaperB.RamWeightedStaticQuery
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,10 +1,17 @@
-import PaperB.ExitActualInputsBuild
-import PaperB.ExitSealedBase
-import PaperB.ExitCountedBase
-import PaperB.ExitSweepWorkSum
-import PaperB.SmallQuotient
-import PaperB.OracleContract
-import PaperB.ForestBuildPackedWords
+module
+
+public import PaperB.ExitActualInputsBuild
+public import PaperB.ExitSealedBase
+public import PaperB.ExitCountedBase
+public import PaperB.ExitSweepWorkSum
+public import PaperB.SmallQuotient
+public import PaperB.OracleContract
+public import PaperB.ForestBuildPackedWords
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,14 @@
-import PaperB.OraclePackedWidth
-import PaperB.DecreasingDAG
-import PaperB.Kahn
-import PaperB.RamForestPhaseLink
+module
+
+public import PaperB.OraclePackedWidth
+public import PaperB.DecreasingDAG
+public import PaperB.Kahn
+public import PaperB.RamForestPhaseLink
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

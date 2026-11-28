@@ -1,5 +1,12 @@
-import PaperB.RamEulerScatterLoop
-import PaperB.RamDomAndStaticTree
+module
+
+public import PaperB.RamEulerScatterLoop
+public import PaperB.RamDomAndStaticTree
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

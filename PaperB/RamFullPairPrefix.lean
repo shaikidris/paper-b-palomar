@@ -1,5 +1,12 @@
-import PaperB.RamFirstSetupAgreement
-import PaperB.RamPlacedCalls
+module
+
+public import PaperB.RamFirstSetupAgreement
+public import PaperB.RamPlacedCalls
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

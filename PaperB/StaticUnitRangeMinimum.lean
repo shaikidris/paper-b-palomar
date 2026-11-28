@@ -1,5 +1,12 @@
-import PaperB.StaticBlockMinimum
-import PaperB.StaticMicroMinimum
+module
+
+public import PaperB.StaticBlockMinimum
+public import PaperB.StaticMicroMinimum
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,7 +1,14 @@
-import PaperB.RamCanonicalDropPack
-import PaperB.RamPairLabels
-import PaperB.RamDecodeDropSetup
-import PaperB.RamOccurrenceInputs
+module
+
+public import PaperB.RamCanonicalDropPack
+public import PaperB.RamPairLabels
+public import PaperB.RamDecodeDropSetup
+public import PaperB.RamOccurrenceInputs
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

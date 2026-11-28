@@ -1,4 +1,11 @@
-import PaperB.ExitStoredCodec
+module
+
+public import PaperB.ExitStoredCodec
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option maxHeartbeats 2000000
 

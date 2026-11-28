@@ -1,5 +1,12 @@
-import PaperB.RamForestCutoffClimb
-import PaperB.RamSkewJumpAlign
+module
+
+public import PaperB.RamForestCutoffClimb
+public import PaperB.RamSkewJumpAlign
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

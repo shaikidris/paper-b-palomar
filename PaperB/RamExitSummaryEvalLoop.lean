@@ -1,6 +1,13 @@
-import PaperB.RamExitSummaryEvalHeader
-import PaperB.RamExitSummaryEvalSelect
-import PaperB.RamExitSummaryEvalApply
+module
+
+public import PaperB.RamExitSummaryEvalHeader
+public import PaperB.RamExitSummaryEvalSelect
+public import PaperB.RamExitSummaryEvalApply
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

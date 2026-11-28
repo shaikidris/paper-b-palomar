@@ -1,24 +1,31 @@
-import PaperB.ExitActualCompactSchedule
-import PaperB.ExitActualOrientation
-import PaperB.ExitActualOwnerColumn
-import PaperB.ExitConcreteDepthContract
-import PaperB.ExitIncomingLaw
-import PaperB.ExitCanonicalBank
-import PaperB.ExitPhysicalSeedPass
-import PaperB.ExitLiveForestRoutes
-import PaperB.ExitRouteStoredBridge
-import PaperB.ExitClosedOverlay
-import PaperB.ExitPrefixOccupancy
-import PaperB.ExitCompactMapBefore
-import PaperB.ExitEventPrefixRank
-import PaperB.ExitEarlierCreator
-import PaperB.ExitPublishedSlotChronology
-import PaperB.ExitValidParentOrder
-import PaperB.ExitPhysicalPrefixLive
-import PaperB.GenericRawExitModel
-import PaperB.ForestPhysicalReflection
-import PaperB.ForestActualFull
-import PaperB.JumpRegionInit
+module
+
+public import PaperB.ExitActualCompactSchedule
+public import PaperB.ExitActualOrientation
+public import PaperB.ExitActualOwnerColumn
+public import PaperB.ExitConcreteDepthContract
+public import PaperB.ExitIncomingLaw
+public import PaperB.ExitCanonicalBank
+public import PaperB.ExitPhysicalSeedPass
+public import PaperB.ExitLiveForestRoutes
+public import PaperB.ExitRouteStoredBridge
+public import PaperB.ExitClosedOverlay
+public import PaperB.ExitPrefixOccupancy
+public import PaperB.ExitCompactMapBefore
+public import PaperB.ExitEventPrefixRank
+public import PaperB.ExitEarlierCreator
+public import PaperB.ExitPublishedSlotChronology
+public import PaperB.ExitValidParentOrder
+public import PaperB.ExitPhysicalPrefixLive
+public import PaperB.GenericRawExitModel
+public import PaperB.ForestPhysicalReflection
+public import PaperB.ForestActualFull
+public import PaperB.JumpRegionInit
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

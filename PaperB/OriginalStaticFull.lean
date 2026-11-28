@@ -1,6 +1,13 @@
-import PaperB.StaticOracleTree
-import PaperB.RetainedRouteProof
-import PaperB.BothReachableRoute
+module
+
+public import PaperB.StaticOracleTree
+public import PaperB.RetainedRouteProof
+public import PaperB.BothReachableRoute
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.EX44.RetainedRouteProof
 open PaperB.Digraph

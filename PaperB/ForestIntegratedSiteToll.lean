@@ -1,5 +1,12 @@
-import PaperB.ForestActualSweepBudget
-import PaperB.ForestResidualTolls
+module
+
+public import PaperB.ForestActualSweepBudget
+public import PaperB.ForestResidualTolls
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 -- To append this body to ForestActualSweepBudget itself, add the
 -- ForestResidualTolls import to that file's import header and omit the

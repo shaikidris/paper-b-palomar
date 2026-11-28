@@ -1,4 +1,11 @@
-import PaperB.RamEqualityTail
+module
+
+public import PaperB.RamEqualityTail
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RamEqualityTailTransfer
 

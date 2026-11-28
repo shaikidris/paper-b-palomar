@@ -1,5 +1,12 @@
-import PaperB.ActualSiblingEmitter
-import PaperB.DenseArcRow
+module
+
+public import PaperB.ActualSiblingEmitter
+public import PaperB.DenseArcRow
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph.GlobalSibling.ActualOwnership
 

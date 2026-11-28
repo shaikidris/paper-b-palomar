@@ -1,5 +1,12 @@
-import Lean
-import Lean.Elab.Tactic.Omega
+module
+
+public import Lean
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace EX42
 

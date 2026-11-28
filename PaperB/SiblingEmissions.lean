@@ -1,5 +1,12 @@
-import PaperB.SiblingBlockSystem
-import PaperB.SiblingEncoding
+module
+
+public import PaperB.SiblingBlockSystem
+public import PaperB.SiblingEncoding
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Digraph
 

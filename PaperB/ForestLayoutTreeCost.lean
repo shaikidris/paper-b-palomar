@@ -1,5 +1,12 @@
-import PaperB.ForestLayout
-import PaperB.ForestLayoutCost
+module
+
+public import PaperB.ForestLayout
+public import PaperB.ForestLayoutCost
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ForestLayout
 

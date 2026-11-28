@@ -1,5 +1,12 @@
-import PaperB.RamOccurrenceWeights
-import PaperB.StaticDropChildren
+module
+
+public import PaperB.RamOccurrenceWeights
+public import PaperB.StaticDropChildren
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

@@ -1,4 +1,11 @@
-import PaperB.RamLevelTableBuild
+module
+
+public import PaperB.RamLevelTableBuild
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

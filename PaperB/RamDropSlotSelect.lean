@@ -1,6 +1,13 @@
-import PaperB.RamDropRowRead
-import PaperB.RamCompare
-import PaperB.RamQuotientCopy
+module
+
+public import PaperB.RamDropRowRead
+public import PaperB.RamCompare
+public import PaperB.RamQuotientCopy
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

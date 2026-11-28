@@ -1,6 +1,13 @@
-import PaperB.RamExitSummarySealBridge
-import PaperB.ExitPartialOccupancy
-import PaperB.ExitSealedBase
+module
+
+public import PaperB.RamExitSummarySealBridge
+public import PaperB.ExitPartialOccupancy
+public import PaperB.ExitSealedBase
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

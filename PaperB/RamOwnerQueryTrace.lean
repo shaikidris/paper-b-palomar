@@ -1,5 +1,12 @@
-import PaperB.RamOwnerQueryCompile
-import PaperB.RamQuotientResident
+module
+
+public import PaperB.RamOwnerQueryCompile
+public import PaperB.RamQuotientResident
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.StaticEulerOffsets
-import PaperB.RamForestProgram
+module
+
+public import PaperB.StaticEulerOffsets
+public import PaperB.RamForestProgram
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

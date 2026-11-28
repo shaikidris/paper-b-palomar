@@ -1,5 +1,12 @@
-import PaperB.ForestHead
-import PaperB.OnlineForestCutoff
+module
+
+public import PaperB.ForestHead
+public import PaperB.OnlineForestCutoff
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

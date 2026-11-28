@@ -1,4 +1,11 @@
-import PaperB.RamCanonicalDrops
+module
+
+public import PaperB.RamCanonicalDrops
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

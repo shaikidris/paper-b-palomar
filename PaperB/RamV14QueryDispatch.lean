@@ -1,13 +1,20 @@
-import Challenge
-import PaperB.ReducibleFlowgraph
-import PaperB.RamDomBuild
-import PaperB.RamLevelQuery
-import PaperB.RamEulerLCA
-import PaperB.AllOrigOracleCases
-import PaperB.BothReachableRoute
-import PaperB.TreeLookupExistence
-import PaperB.DominatorTree
-import PaperB.ForestIntervals
+module
+
+public import Challenge
+public import PaperB.ReducibleFlowgraph
+public import PaperB.RamDomBuild
+public import PaperB.RamLevelQuery
+public import PaperB.RamEulerLCA
+public import PaperB.AllOrigOracleCases
+public import PaperB.BothReachableRoute
+public import PaperB.TreeLookupExistence
+public import PaperB.DominatorTree
+public import PaperB.ForestIntervals
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,4 +1,11 @@
-import PaperB.ExitLinearSchedule
+module
+
+public import PaperB.ExitLinearSchedule
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.PhysicalLabelFirst
 

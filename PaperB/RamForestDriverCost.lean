@@ -1,5 +1,12 @@
-import PaperB.RamProgram
-import PaperB.ForestLayout
+module
+
+public import PaperB.RamProgram
+public import PaperB.ForestLayout
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

@@ -1,5 +1,12 @@
-import PaperB.ForestSlimIndex
-import PaperB.OracleRuntime
+module
+
+public import PaperB.ForestSlimIndex
+public import PaperB.OracleRuntime
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.LabelledQuotient
 namespace LocalOrderedChecked

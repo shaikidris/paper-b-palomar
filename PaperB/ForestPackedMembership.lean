@@ -1,6 +1,13 @@
-import PaperB.ForestRetainedWords
-import PaperB.ForestKnownProbe
-import PaperB.OraclePackedWidth
+module
+
+public import PaperB.ForestRetainedWords
+public import PaperB.ForestKnownProbe
+public import PaperB.OraclePackedWidth
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.RetainedProperLoss
 

@@ -1,5 +1,12 @@
-import PaperB.RamOwnerBuildRetain
-import PaperB.RamQuotientEmitter
+module
+
+public import PaperB.RamOwnerBuildRetain
+public import PaperB.RamQuotientEmitter
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

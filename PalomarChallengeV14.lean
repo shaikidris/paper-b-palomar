@@ -1,4 +1,11 @@
-import PaperB.RamV14Contract
+module
+
+public import PaperB.RamV14Contract
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

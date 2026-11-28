@@ -1,5 +1,12 @@
-import PaperB.ExitPhysicalOneSlot
-import PaperB.ExitWordArrayQuery
+module
+
+public import PaperB.ExitPhysicalOneSlot
+public import PaperB.ExitWordArrayQuery
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitPhysicalDepthColumn
 

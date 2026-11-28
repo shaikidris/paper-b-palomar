@@ -1,5 +1,12 @@
-import PaperB.ArcBuckets
-import PaperB.ArcOwnerTotal
+module
+
+public import PaperB.ArcBuckets
+public import PaperB.ArcOwnerTotal
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Place this after `siblingEmission_exists_iff_headParent`, at file scope,

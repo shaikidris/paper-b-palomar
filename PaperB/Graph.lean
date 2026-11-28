@@ -1,4 +1,11 @@
-import PaperB.Spec
+module
+
+public import PaperB.Spec
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! The initially reachable induced graph, with original IDs and arc occurrences retained. -/
 

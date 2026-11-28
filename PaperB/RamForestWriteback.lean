@@ -1,7 +1,14 @@
-import PaperB.RamForestSeed
-import PaperB.RamSliceCopy
-import PaperB.RamRegisterTrace
-import PaperB.RamForestPhaseLink
+module
+
+public import PaperB.RamForestSeed
+public import PaperB.RamSliceCopy
+public import PaperB.RamRegisterTrace
+public import PaperB.RamForestPhaseLink
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

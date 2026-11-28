@@ -1,11 +1,18 @@
-import PaperB.RamExitSummaryStage3
-import PaperB.RamExitSummaryEvalLoop
-import PaperB.RamExitSummarySweepRows
-import PaperB.RamExitSummarySweepADecode
-import PaperB.RamExitSummarySweepAArcDirect
-import PaperB.RamExitSummarySweepAJoin
-import PaperB.RamExitSummarySweepAAncestry
-import PaperB.RamExitSummarySweepAPrepare
+module
+
+public import PaperB.RamExitSummaryStage3
+public import PaperB.RamExitSummaryEvalLoop
+public import PaperB.RamExitSummarySweepRows
+public import PaperB.RamExitSummarySweepADecode
+public import PaperB.RamExitSummarySweepAArcDirect
+public import PaperB.RamExitSummarySweepAJoin
+public import PaperB.RamExitSummarySweepAAncestry
+public import PaperB.RamExitSummarySweepAPrepare
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

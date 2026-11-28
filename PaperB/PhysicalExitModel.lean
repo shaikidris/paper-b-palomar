@@ -1,9 +1,16 @@
+module
+
 -- PaperB/FiniteSiblingExitKernels.lean
 -- lean-toolchain: leanprover/lean4:v4.35.0-rc3
 
-import Lean
-import PaperB.FiniteSiblingFlat
-import PaperB.ExitKernels
+public import Lean
+public import PaperB.FiniteSiblingFlat
+public import PaperB.ExitKernels
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.FiniteSiblingExitKernels
 

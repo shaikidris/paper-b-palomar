@@ -1,6 +1,13 @@
+module
+
 -- lean-toolchain: leanprover/lean4:v4.35.0-rc3
-import Std
-import PaperB.WordOps
+public import Std
+public import PaperB.WordOps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

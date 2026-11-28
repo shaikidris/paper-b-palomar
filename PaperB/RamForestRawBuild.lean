@@ -1,7 +1,14 @@
-import PaperB.RamForestRowSchedule
-import PaperB.RamForestSweep
-import PaperB.RamForestFinishAdapter
-import PaperB.ForestPreparedBuild
+module
+
+public import PaperB.RamForestRowSchedule
+public import PaperB.RamForestSweep
+public import PaperB.RamForestFinishAdapter
+public import PaperB.ForestPreparedBuild
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

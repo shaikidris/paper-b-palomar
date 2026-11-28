@@ -1,5 +1,12 @@
-import PaperB.RamExitFamilyLift
-import PaperB.RamOwnerLookupHandoff
+module
+
+public import PaperB.RamExitFamilyLift
+public import PaperB.RamOwnerLookupHandoff
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

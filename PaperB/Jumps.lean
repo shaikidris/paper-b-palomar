@@ -1,4 +1,11 @@
-import PaperB.ExitPaths
+module
+
+public import PaperB.ExitPaths
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-! Growing-tree skew-binary `parent` / `depth` / `jump` kernel (Paper B v1.3, Lemma 3.2, EX2.3):
     part 1 — store, persistence, skew-block forest invariant, depth-target traversal, and

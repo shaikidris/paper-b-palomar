@@ -1,6 +1,13 @@
+module
+
 -- Use the import path of the file defining PriorBase.run if it differs
 -- in your tree; that path was not included in the excerpt.
-import PaperB.ExitPriorBase
+public import PaperB.ExitPriorBase
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.SealedPriorBase
 

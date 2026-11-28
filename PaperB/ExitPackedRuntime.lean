@@ -1,8 +1,15 @@
-import PaperB.ExitKernels
-import PaperB.ExitRawIncoming
-import PaperB.ExitPriorBase
-import PaperB.ForestIncomingRaw
-import PaperB.StaticHeadSweep
+module
+
+public import PaperB.ExitKernels
+public import PaperB.ExitRawIncoming
+public import PaperB.ExitPriorBase
+public import PaperB.ForestIncomingRaw
+public import PaperB.StaticHeadSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 `ExitRawIncoming` and `ExitPriorBase` are the assumed file names for the

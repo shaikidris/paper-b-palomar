@@ -1,6 +1,13 @@
-import PaperB.RamForestHandoff
-import PaperB.RamExitBankView
-import PaperB.RamQuotientArena
+module
+
+public import PaperB.RamForestHandoff
+public import PaperB.RamExitBankView
+public import PaperB.RamQuotientArena
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

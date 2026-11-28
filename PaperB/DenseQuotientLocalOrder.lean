@@ -1,8 +1,15 @@
-import PaperB.Kahn
-import PaperB.KahnInverse
-import PaperB.DenseQuotientRows
-import PaperB.StaticOracleTree
-import PaperB.SharedLocalOrder
+module
+
+public import PaperB.Kahn
+public import PaperB.KahnInverse
+public import PaperB.DenseQuotientRows
+public import PaperB.StaticOracleTree
+public import PaperB.SharedLocalOrder
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.DenseQuotientLocalOrder
 

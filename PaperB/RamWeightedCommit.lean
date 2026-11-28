@@ -1,6 +1,13 @@
-import PaperB.RamWeightedFind
-import PaperB.WeightedUnionStep
-import PaperB.RamLayoutStraight
+module
+
+public import PaperB.RamWeightedFind
+public import PaperB.WeightedUnionStep
+public import PaperB.RamLayoutStraight
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

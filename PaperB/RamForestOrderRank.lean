@@ -1,5 +1,12 @@
-import PaperB.RamForestProgram
-import PaperB.ForestOrderRank
+module
+
+public import PaperB.RamForestProgram
+public import PaperB.ForestOrderRank
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

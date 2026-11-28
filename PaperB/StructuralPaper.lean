@@ -1,11 +1,18 @@
-import PaperB.FiniteSiblingFlat
-import PaperB.DominatorTree
-import PaperB.QuotientArrayCounts
-import PaperB.QuotientBudget
-import PaperB.FiniteSiblingBudget
-import PaperB.SiblingVertexBudget
-import PaperB.TopologicalRank
-import PaperB.ForestIntervals
+module
+
+public import PaperB.FiniteSiblingFlat
+public import PaperB.DominatorTree
+public import PaperB.QuotientArrayCounts
+public import PaperB.QuotientBudget
+public import PaperB.FiniteSiblingBudget
+public import PaperB.SiblingVertexBudget
+public import PaperB.TopologicalRank
+public import PaperB.ForestIntervals
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 

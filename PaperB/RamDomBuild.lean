@@ -1,9 +1,16 @@
-import PaperB.RamDomSkewStep
-import PaperB.RamForestDepthSeek
-import PaperB.DomPredecessorFold
-import PaperB.FullDomScan
-import PaperB.ConcreteDomOps
-import PaperB.OracleContract
+module
+
+public import PaperB.RamDomSkewStep
+public import PaperB.RamForestDepthSeek
+public import PaperB.DomPredecessorFold
+public import PaperB.FullDomScan
+public import PaperB.ConcreteDomOps
+public import PaperB.OracleContract
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

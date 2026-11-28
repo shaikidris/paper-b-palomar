@@ -1,4 +1,11 @@
-import PaperB.Indegrees
+module
+
+public import PaperB.Indegrees
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB
 namespace Kahn

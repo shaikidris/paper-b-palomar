@@ -1,7 +1,14 @@
-import PaperB.ForestScanPrefixSpace
-import PaperB.OracleContract
-import PaperB.Jumps
-import PaperB.ForestNumericSweepSpace
+module
+
+public import PaperB.ForestScanPrefixSpace
+public import PaperB.OracleContract
+public import PaperB.Jumps
+public import PaperB.ForestNumericSweepSpace
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

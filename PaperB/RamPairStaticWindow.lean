@@ -1,7 +1,14 @@
-import PaperB.RamDecodeDrops
-import PaperB.RamReadWindow
-import PaperB.RamEulerLCA
-import PaperB.RamLevelQuery
+module
+
+public import PaperB.RamDecodeDrops
+public import PaperB.RamReadWindow
+public import PaperB.RamEulerLCA
+public import PaperB.RamLevelQuery
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

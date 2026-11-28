@@ -1,6 +1,13 @@
-import PaperB.RamIntervalColumn
-import PaperB.RamOccurrenceScan
-import PaperB.RamDropWeightInputs
+module
+
+public import PaperB.RamIntervalColumn
+public import PaperB.RamOccurrenceScan
+public import PaperB.RamDropWeightInputs
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

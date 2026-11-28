@@ -1,5 +1,12 @@
-import PaperB.OccurrenceEndpointRoute
-import PaperB.RamOccurrenceInputs
+module
+
+public import PaperB.OccurrenceEndpointRoute
+public import PaperB.RamOccurrenceInputs
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

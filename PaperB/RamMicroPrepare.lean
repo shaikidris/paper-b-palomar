@@ -1,5 +1,12 @@
-import PaperB.RamStaticMacroTables
-import PaperB.RamMicroTableSetup
+module
+
+public import PaperB.RamStaticMacroTables
+public import PaperB.RamMicroTableSetup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

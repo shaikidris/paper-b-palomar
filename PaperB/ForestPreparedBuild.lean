@@ -1,7 +1,14 @@
-import PaperB.ForestIncomingPrep
-import PaperB.ForestFastOrderedReader
-import PaperB.ForestOrderedReadBound
-import PaperB.ForestAllSizes
+module
+
+public import PaperB.ForestIncomingPrep
+public import PaperB.ForestFastOrderedReader
+public import PaperB.ForestOrderedReadBound
+public import PaperB.ForestAllSizes
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

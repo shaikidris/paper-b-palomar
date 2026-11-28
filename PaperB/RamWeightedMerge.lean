@@ -1,6 +1,13 @@
-import PaperB.RamWeightedCommit
-import PaperB.RamEndpointSelect
-import PaperB.WeightedUnionSweep
+module
+
+public import PaperB.RamWeightedCommit
+public import PaperB.RamEndpointSelect
+public import PaperB.WeightedUnionSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

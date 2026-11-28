@@ -1,6 +1,13 @@
-import PaperB.ForestFixedBankSortToll
-import PaperB.ForestActualFull
-import PaperB.ForestFixedBankSortExact
+module
+
+public import PaperB.ForestFixedBankSortToll
+public import PaperB.ForestActualFull
+public import PaperB.ForestFixedBankSortExact
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

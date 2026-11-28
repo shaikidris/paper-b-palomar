@@ -1,6 +1,13 @@
-import PaperB.RamPackedMicroLevel
-import PaperB.RamBoundaryLevel
-import PaperB.RamEulerOwnerLookup
+module
+
+public import PaperB.RamPackedMicroLevel
+public import PaperB.RamBoundaryLevel
+public import PaperB.RamEulerOwnerLookup
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

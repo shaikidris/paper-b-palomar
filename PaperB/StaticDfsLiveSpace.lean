@@ -1,5 +1,12 @@
-import PaperB.StaticGroupedTreeReader
-import PaperB.ForestLayoutTreeCost
+module
+
+public import PaperB.StaticGroupedTreeReader
+public import PaperB.ForestLayoutTreeCost
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ForestLayout.LiveCells
 

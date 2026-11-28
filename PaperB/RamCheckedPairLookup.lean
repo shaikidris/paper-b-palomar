@@ -1,5 +1,12 @@
-import PaperB.RamFullPairPrefix
-import PaperB.RamEqualityTailTransfer
+module
+
+public import PaperB.RamFullPairPrefix
+public import PaperB.RamEqualityTailTransfer
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000

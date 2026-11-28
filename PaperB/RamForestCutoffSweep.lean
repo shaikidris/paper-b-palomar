@@ -1,6 +1,13 @@
-import PaperB.RamForestCutoffRowLoop
-import PaperB.ForestCutoffRefinement
-import PaperB.ForestCanonicalLaws
+module
+
+public import PaperB.RamForestCutoffRowLoop
+public import PaperB.ForestCutoffRefinement
+public import PaperB.ForestCanonicalLaws
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.RamPairTape
-import PaperB.RamLinkedDropDecode
+module
+
+public import PaperB.RamPairTape
+public import PaperB.RamLinkedDropDecode
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

@@ -1,5 +1,12 @@
-import PaperB.ExitPartialOccupancy
-import PaperB.ExitSingleMap
+module
+
+public import PaperB.ExitPartialOccupancy
+public import PaperB.ExitSingleMap
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.JumpMapRoute.StoredExit
 

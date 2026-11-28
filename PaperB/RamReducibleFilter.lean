@@ -1,5 +1,12 @@
-import PaperB.RamReducibleDFS
-import PaperB.OracleContract
+module
+
+public import PaperB.RamReducibleDFS
+public import PaperB.OracleContract
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

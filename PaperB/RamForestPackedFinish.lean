@@ -1,7 +1,14 @@
-import PaperB.RamWorkPrefix
-import PaperB.RamForestParentFinish
-import PaperB.ForestPackedLookupRun
-import PaperB.ForestEndpointFinish
+module
+
+public import PaperB.RamWorkPrefix
+public import PaperB.RamForestParentFinish
+public import PaperB.ForestPackedLookupRun
+public import PaperB.ForestEndpointFinish
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

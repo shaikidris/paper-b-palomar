@@ -1,15 +1,22 @@
-import PaperB.OriginalBothTables
-import PaperB.OriginalStaticConnector
-import PaperB.OriginalStaticFull
-import PaperB.OriginalEntryInverse
-import PaperB.ActualThirdForestGeometry
-import PaperB.DenseLabelledArcIso
-import PaperB.ExitDenseLookupTransport
-import PaperB.ExitSpanBridge
-import PaperB.ThirdReachableRoute
-import PaperB.AllOrigOracleCases
-import PaperB.OracleRuntimeProof
-import PaperB.DenseQuotientLocalOrder
+module
+
+public import PaperB.OriginalBothTables
+public import PaperB.OriginalStaticConnector
+public import PaperB.OriginalStaticFull
+public import PaperB.OriginalEntryInverse
+public import PaperB.ActualThirdForestGeometry
+public import PaperB.DenseLabelledArcIso
+public import PaperB.ExitDenseLookupTransport
+public import PaperB.ExitSpanBridge
+public import PaperB.ThirdReachableRoute
+public import PaperB.AllOrigOracleCases
+public import PaperB.OracleRuntimeProof
+public import PaperB.DenseQuotientLocalOrder
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

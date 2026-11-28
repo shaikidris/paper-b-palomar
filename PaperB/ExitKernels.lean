@@ -1,6 +1,13 @@
-import PaperB.Forest
-import PaperB.ExitMap
-import PaperB.ExitSummary
+module
+
+public import PaperB.Forest
+public import PaperB.ExitMap
+public import PaperB.ExitSummary
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 Lean 4.35.0-rc3

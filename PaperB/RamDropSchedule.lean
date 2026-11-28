@@ -1,5 +1,12 @@
-import PaperB.RamDropThreshold
-import PaperB.PackedDropChildren
+module
+
+public import PaperB.RamDropThreshold
+public import PaperB.PackedDropChildren
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true

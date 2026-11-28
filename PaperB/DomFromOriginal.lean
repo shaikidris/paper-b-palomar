@@ -1,8 +1,15 @@
-import PaperB.FullDomScan
-import PaperB.ArcBuckets
-import PaperB.Kahn
-import PaperB.JumpRegionInit
-import PaperB.SiblingEmissions
+module
+
+public import PaperB.FullDomScan
+public import PaperB.ArcBuckets
+public import PaperB.Kahn
+public import PaperB.JumpRegionInit
+public import PaperB.SiblingEmissions
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /- Append after FullDomScan, with Kahn, the EX51 buckets, and the
    concrete jump-region initializer in scope. -/

@@ -1,5 +1,12 @@
-import PaperB.RamProgram
-import Challenge
+module
+
+public import PaperB.RamProgram
+public import Challenge
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 

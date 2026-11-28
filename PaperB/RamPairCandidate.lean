@@ -1,8 +1,15 @@
-import PaperB.RamPairStaticWindow
-import PaperB.TreeLookupExistence
-import PaperB.PackedPairRecognition
-import PaperB.RamPairCandidateArgs
-import PaperB.RamPairTape
+module
+
+public import PaperB.RamPairStaticWindow
+public import PaperB.TreeLookupExistence
+public import PaperB.PackedPairRecognition
+public import PaperB.RamPairCandidateArgs
+public import PaperB.RamPairTape
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

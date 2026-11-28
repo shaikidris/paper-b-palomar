@@ -1,4 +1,11 @@
-import PaperB.FusedJumpMaps
+module
+
+public import PaperB.FusedJumpMaps
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.JumpMapRoute.PackedExit
 open PaperB.ExitMap.CheckedFold

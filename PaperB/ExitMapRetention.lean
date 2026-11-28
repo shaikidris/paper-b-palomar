@@ -1,6 +1,13 @@
-import PaperB.ExitMap
-import PaperB.Machine
-import Std
+module
+
+public import PaperB.ExitMap
+public import PaperB.Machine
+public import Std
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.ExitMap.Retention
 

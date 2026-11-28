@@ -1,6 +1,13 @@
-import PaperB.ForestPackedOrderedReader
-import PaperB.StaticGroupedTreeReader
-import PaperB.ForestSlimIndex
+module
+
+public import PaperB.ForestPackedOrderedReader
+public import PaperB.StaticGroupedTreeReader
+public import PaperB.ForestSlimIndex
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

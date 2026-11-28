@@ -1,5 +1,12 @@
-import PaperB.ExitPhysicalKeys
-import PaperB.StaticHeadSweep
+module
+
+public import PaperB.ExitPhysicalKeys
+public import PaperB.StaticHeadSweep
+
+@[expose] public section
+
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 namespace PaperB.Exit.OrderedReaderResult
 
