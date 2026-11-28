@@ -663,7 +663,8 @@ private theorem stride3_step_sim {bits rawCap sWork bIn bWork : Nat}
       intro succ hsuc
       have hsuc' := hSuccs succ (by simpa [hShapeAt, Array.size_map] using hsuc)
       have hsp := Bool.and_eq_true_iff.mp hsuc'
-      exact ⟨by simpa [Array.size_map] using decide_eq_true_iff.mp hsp.1, by simpa [hShapeAt] using hsp.2⟩
+      refine ⟨by simpa [Array.size_map] using decide_eq_true_iff.mp hsp.1, ?_⟩
+      cases hs : shapeOfInstr op <;> simpa only [hShapeAt, hs] using hsp.2
     let prog := stride3Code filtBaseW tmpOf code
     have hProgSz : prog.size = 3 * code.size + 1 := stride3Code_size filtBaseW tmpOf code
     have hFetch0 : ∀ {op0 : Instr bits 16},
