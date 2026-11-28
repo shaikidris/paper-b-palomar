@@ -1,0 +1,894 @@
+name = "paperBV14"
+version = "0.1.0"
+defaultTargets = ["PalomarSolutionV14"]
+moreLeanArgs = ["--threads=1"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "V14StatementModel"
+roots = [
+  "PaperB.Dom",
+  "PaperB.Graph",
+  "PaperB.OracleContract",
+  "PaperB.RamV14Contract",
+  "PaperB.ReducibleFlowgraph",
+  "PaperB.Spec",
+]
+
+[[lean_lib]]
+name = "ProofStage01"
+roots = [
+  "PaperB.ActualChildRanges",
+  "PaperB.ActualJumpMaps",
+  "PaperB.ActualSiblingEmitter",
+  "PaperB.ActualThirdForestGeometry",
+  "PaperB.AllOrigOracleCases",
+  "PaperB.ArcBuckets",
+  "PaperB.ArcOwnerTotal",
+  "PaperB.BlockPaths",
+  "PaperB.BlockProjection",
+  "PaperB.BothReachableRoute",
+  "PaperB.CommonAncestorSearch",
+  "PaperB.ConcreteDomOps",
+  "PaperB.DecreasingDAG",
+  "PaperB.DenseArcRecode",
+  "PaperB.DenseArcRow",
+  "PaperB.DenseLabelledArcIso",
+  "PaperB.DensePackingCode",
+  "PaperB.DenseQuotientLocalOrder",
+  "PaperB.DenseQuotientRows",
+  "PaperB.DenseRealOwnership",
+  "PaperB.DenseRuntimeGraph",
+  "PaperB.DenseSiblingKeyIso",
+  "PaperB.DomBuildStep",
+  "PaperB.DomFromOriginal",
+  "PaperB.DomPredecessorFold",
+  "PaperB.DominatorBoundary",
+  "PaperB.DominatorChain",
+  "PaperB.DominatorTree",
+  "PaperB.Exit",
+  "PaperB.ExitActualCompactSchedule",
+  "PaperB.ExitActualLog",
+  "PaperB.ExitActualOrientation",
+  "PaperB.ExitActualOwnerColumn",
+  "PaperB.ExitArraySchedule",
+  "PaperB.ExitArraySweep",
+  "PaperB.ExitCompactDriverIndex",
+  "PaperB.ExitCompactDrivers",
+  "PaperB.ExitCompactMapBefore",
+  "PaperB.ExitCompactSchedule",
+  "PaperB.ExitCountedBase",
+  "PaperB.ExitDenseLookupTransport",
+  "PaperB.ExitEarlierCreator",
+  "PaperB.ExitEarliestLabel",
+  "PaperB.ExitEmbeddingAncestry",
+  "PaperB.ExitEventPrefixRank",
+  "PaperB.ExitGroupedFresh",
+  "PaperB.ExitKernels",
+  "PaperB.ExitLCABridge",
+  "PaperB.ExitLinearSchedule",
+  "PaperB.ExitLiveForestRoutes",
+  "PaperB.ExitMap",
+  "PaperB.ExitMapRetention",
+  "PaperB.ExitNonempty",
+  "PaperB.ExitOrientedLookup",
+  "PaperB.ExitPackedFused",
+  "PaperB.ExitPackedRuntime",
+  "PaperB.ExitParentEarlier",
+  "PaperB.ExitPaths",
+  "PaperB.ExitPhysicalKeys",
+  "PaperB.ExitPhysicalPrefixLive",
+  "PaperB.ExitPhysicalSchedule",
+  "PaperB.ExitPriorBase",
+  "PaperB.ExitPublishedSlotChronology",
+  "PaperB.ExitRawCallCounts",
+  "PaperB.ExitRawIncoming",
+  "PaperB.ExitRealFirstLabel",
+  "PaperB.ExitRouteStoredBridge",
+  "PaperB.ExitScheduledRowMass",
+  "PaperB.ExitSealedBase",
+  "PaperB.ExitSingleMap",
+  "PaperB.ExitSpanBridge",
+  "PaperB.ExitStoredCodec",
+  "PaperB.ExitSummary",
+  "PaperB.ExitSweepWorkSum",
+  "PaperB.ExitValidParentOrder",
+  "PaperB.ExitWordArrayQuery",
+  "PaperB.FastOriginalChildBuckets",
+  "PaperB.FastQuotientRows",
+  "PaperB.FiniteSiblingBudget",
+  "PaperB.FiniteSiblingFlat",
+  "PaperB.FiniteSiblingQuotient",
+  "PaperB.FlatPairDictionary",
+  "PaperB.Forest",
+  "PaperB.ForestActualFull",
+  "PaperB.ForestActualStep",
+  "PaperB.ForestActualSweepBudget",
+  "PaperB.ForestAllSizes",
+  "PaperB.ForestArrayMerge",
+  "PaperB.ForestArrayMergeExact",
+  "PaperB.ForestBackPairCodec",
+  "PaperB.ForestBackWords",
+  "PaperB.ForestBuildPackedWords",
+  "PaperB.ForestCanonicalLaws",
+  "PaperB.ForestCompactBuildWork",
+  "PaperB.ForestCompactFinishSpace",
+  "PaperB.ForestCompactFold",
+  "PaperB.ForestCompactPeak",
+  "PaperB.ForestDictionaryCollectionSpace",
+  "PaperB.ForestEmbeddingStep",
+  "PaperB.ForestEndpointFinish",
+  "PaperB.ForestEndpoints",
+  "PaperB.ForestEventChronology",
+  "PaperB.ForestExactDictionary",
+  "PaperB.ForestFastOrderedReader",
+  "PaperB.ForestFixedBankSort",
+  "PaperB.ForestFixedBankSortExact",
+  "PaperB.ForestFixedBankSortToll",
+  "PaperB.ForestHead",
+  "PaperB.ForestIncomingEpoch",
+  "PaperB.ForestIncomingPrep",
+  "PaperB.ForestIncomingRaw",
+  "PaperB.ForestInitialCharges",
+  "PaperB.ForestInputPrepStorage",
+  "PaperB.ForestInstallCapacity",
+  "PaperB.ForestIntegratedSiteToll",
+  "PaperB.ForestIntervalQuery",
+  "PaperB.ForestIntervals",
+  "PaperB.ForestKeyInstall",
+  "PaperB.ForestKnownProbe",
+  "PaperB.ForestLayout",
+  "PaperB.ForestLayoutCost",
+  "PaperB.ForestLayoutRefine",
+  "PaperB.ForestLayoutTrace",
+  "PaperB.ForestLayoutTreeCost",
+  "PaperB.ForestLookupTolls",
+  "PaperB.ForestMeasuredWork",
+  "PaperB.ForestNumericSweepSpace",
+  "PaperB.ForestOrderRank",
+  "PaperB.ForestOrderedReadBound",
+  "PaperB.ForestOrderedReader",
+  "PaperB.ForestPackedAfterHit",
+  "PaperB.ForestPackedBackRead",
+  "PaperB.ForestPackedLookupRun",
+  "PaperB.ForestPackedMembership",
+  "PaperB.ForestPackedOrderedReader",
+  "PaperB.ForestPackedOrderedSweep",
+  "PaperB.ForestPackedProbe",
+  "PaperB.ForestPackedReadSum",
+  "PaperB.ForestPackedSearch",
+  "PaperB.ForestPackingVisits",
+  "PaperB.ForestPhaseBudget",
+  "PaperB.ForestPhysicalIntervals",
+  "PaperB.ForestPhysicalReflection",
+  "PaperB.ForestPreparationWork",
+  "PaperB.ForestPreparedBuild",
+  "PaperB.ForestPreparedHead",
+  "PaperB.ForestProbeWorkspace",
+  "PaperB.ForestReady",
+  "PaperB.ForestRealCounts",
+  "PaperB.ForestResidualTolls",
+  "PaperB.ForestRetainedFieldBounds",
+  "PaperB.ForestRetainedWords",
+  "PaperB.ForestScanPrefixSpace",
+  "PaperB.ForestSiteDepth",
+  "PaperB.ForestSlimIndex",
+  "PaperB.ForestSweepStorage",
+  "PaperB.ForestTopologicalTotal",
+  "PaperB.ForestWordLaws",
+  "PaperB.FullDomScan",
+  "PaperB.FusedJumpMaps",
+  "PaperB.GenericRawExitModel",
+  "PaperB.GlobalSiblingEmitter",
+  "PaperB.HeavyChild",
+  "PaperB.ImmediateDominator",
+  "PaperB.Indegrees",
+  "PaperB.JumpLCA",
+  "PaperB.JumpMapFold",
+  "PaperB.JumpRegionInit",
+  "PaperB.Jumps",
+  "PaperB.Kahn",
+  "PaperB.KahnDecreasing",
+  "PaperB.KahnInverse",
+  "PaperB.LabelledTransport",
+  "PaperB.LastExit",
+  "PaperB.LastExitBridge",
+  "PaperB.LastExitPaper",
+  "PaperB.Machine",
+  "PaperB.MeasuredCutRange",
+  "PaperB.OraclePackedWidth",
+  "PaperB.OracleRuntime",
+  "PaperB.OracleRuntimeProof",
+  "PaperB.OracleSealedIndexLayout",
+  "PaperB.OriginalBothTables",
+  "PaperB.OriginalEntryInverse",
+  "PaperB.OriginalStaticConnector",
+  "PaperB.OriginalStaticFull",
+  "PaperB.PackedSectionSeal",
+  "PaperB.PackedSliceRebase",
+  "PaperB.PackedStaticLayout",
+  "PaperB.PairDictionary",
+  "PaperB.PairKeyMerge",
+  "PaperB.PairLookup",
+  "PaperB.PartialBlock",
+  "PaperB.PhysicalExitModel",
+  "PaperB.PrefixProbe",
+  "PaperB.QuotientArrayCounts",
+  "PaperB.QuotientArrays",
+  "PaperB.QuotientBudget",
+  "PaperB.RamAppendLink",
+  "PaperB.RamCheckedPairLookup",
+  "PaperB.RamChildRow",
+  "PaperB.RamConcreteSetup",
+  "PaperB.RamDagReachSetup",
+  "PaperB.RamEqualityTail",
+  "PaperB.RamEqualityTailTransfer",
+  "PaperB.RamExitEval",
+  "PaperB.RamFirstSetupAgreement",
+  "PaperB.RamForestArcDecode",
+  "PaperB.RamForestArcParents",
+  "PaperB.RamForestCommand",
+  "PaperB.RamForestCsrOffsets",
+  "PaperB.RamForestDegreeInit",
+  "PaperB.RamForestDepthRead",
+  "PaperB.RamForestDepthSeek",
+  "PaperB.RamForestDispatch",
+  "PaperB.RamForestDistinctRow",
+  "PaperB.RamForestDriver",
+  "PaperB.RamForestDriverCost",
+  "PaperB.RamForestFinish",
+  "PaperB.RamForestFinishAdapter",
+  "PaperB.RamForestHistogram",
+  "PaperB.RamForestIncomingArcs",
+  "PaperB.RamForestKahn",
+  "PaperB.RamForestOrderRank",
+  "PaperB.RamForestPackedFinish",
+  "PaperB.RamForestParentFinish",
+  "PaperB.RamForestParentRows",
+  "PaperB.RamForestParentScan",
+  "PaperB.RamForestPhaseLink",
+  "PaperB.RamForestProgram",
+  "PaperB.RamForestRawInterface",
+  "PaperB.RamForestRowSchedule",
+  "PaperB.RamForestRowSetup",
+  "PaperB.RamForestScatter",
+  "PaperB.RamForestSeed",
+  "PaperB.RamForestSmallAndLookup",
+  "PaperB.RamForestStack",
+  "PaperB.RamForestWriteback",
+  "PaperB.RamFullPairPrefix",
+  "PaperB.RamIntervalGuard",
+  "PaperB.RamKnownNodeCheck",
+  "PaperB.RamLexPairCuts",
+  "PaperB.RamLinkedReturn",
+  "PaperB.RamMultiReturn",
+  "PaperB.RamOracleQueryParts",
+  "PaperB.RamPairGuard",
+  "PaperB.RamPairHitRow",
+  "PaperB.RamPairSliceBinding",
+  "PaperB.RamPairWorkerCalls",
+  "PaperB.RamPlacedCalls",
+  "PaperB.RamPlacedTrace",
+  "PaperB.RamPredecessorWorker",
+  "PaperB.RamProgram",
+  "PaperB.RamPushChildRow",
+  "PaperB.RamRegisterTrace",
+  "PaperB.RamSealedTranslation",
+  "PaperB.RamSearchCorrect",
+  "PaperB.RamSetupAgreement",
+  "PaperB.RamSliceCopy",
+  "PaperB.RamStaticLCA",
+  "PaperB.RamThreeCalls",
+  "PaperB.RamTracePreHalt",
+  "PaperB.RamWideWorker",
+  "PaperB.RamWorkPrefix",
+  "PaperB.RamWorkerHaltPC",
+  "PaperB.RamWorkerReturn",
+  "PaperB.ReachScan",
+  "PaperB.RetainedRouteProof",
+  "PaperB.SealedBuild",
+  "PaperB.SealedQuery",
+  "PaperB.SealedQueryRegisters",
+  "PaperB.SeedOrder",
+  "PaperB.SemanticLCA",
+  "PaperB.SharedLocalOrder",
+  "PaperB.SiblingArcOwnership",
+  "PaperB.SiblingBlockSystem",
+  "PaperB.SiblingBlocks",
+  "PaperB.SiblingEmissions",
+  "PaperB.SiblingEncoding",
+  "PaperB.SiblingPartition",
+  "PaperB.SiblingVertexBudget",
+  "PaperB.SimpleOracleCases",
+  "PaperB.SmallQuotient",
+  "PaperB.StaticChildLookup",
+  "PaperB.StaticDfsLiveSpace",
+  "PaperB.StaticFromDominators",
+  "PaperB.StaticGroupedTreeReader",
+  "PaperB.StaticHeadSweep",
+  "PaperB.StaticHeavyLCA",
+  "PaperB.StaticLinearHead",
+  "PaperB.StaticOracleTree",
+  "PaperB.StaticTreeReader",
+  "PaperB.StructuralPaper",
+  "PaperB.ThirdBlock",
+  "PaperB.ThirdBlockForward",
+  "PaperB.ThirdBlockLift",
+  "PaperB.ThirdReachableRoute",
+  "PaperB.TopologicalRank",
+  "PaperB.WordOps",
+]
+needs = ["V14StatementModel"]
+
+[[lean_lib]]
+name = "ProofStage02"
+roots = [
+  "PaperB.ExitStoredWrite",
+]
+needs = ["ProofStage01"]
+
+[[lean_lib]]
+name = "ProofStage03"
+roots = [
+  "PaperB.ExitPhysicalOneSlot",
+]
+needs = ["ProofStage02"]
+
+[[lean_lib]]
+name = "ProofStage04"
+roots = [
+  "PaperB.ExitCanonicalBank",
+  "PaperB.ExitConcreteDepthContract",
+  "PaperB.ExitDirectDepthInv",
+  "PaperB.ExitIncomingLaw",
+  "PaperB.ExitInterleavedPacked",
+  "PaperB.ExitPartialOccupancy",
+  "PaperB.ExitPhysicalDepthColumn",
+  "PaperB.ExitPhysicalPass",
+  "PaperB.ExitPrefixOccupancy",
+]
+needs = ["ProofStage03"]
+
+[[lean_lib]]
+name = "ProofStage05"
+roots = [
+  "PaperB.ExitPhysicalSeedPass",
+]
+needs = ["ProofStage04"]
+
+[[lean_lib]]
+name = "ProofStage06"
+roots = [
+  "PaperB.RamDagReachKahn",
+]
+needs = ["ProofStage05"]
+
+[[lean_lib]]
+name = "ProofStage07"
+roots = [
+  "PaperB.ExitClosedOverlay",
+]
+needs = ["ProofStage06"]
+
+[[lean_lib]]
+name = "ProofStage08"
+roots = [
+  "PaperB.ExitActualContract",
+  "PaperB.ExitActualInputsBuild",
+  "PaperB.RamExitSummaryEval",
+  "PaperB.RamExitSummaryIntervalJoin",
+  "PaperB.RamExitSummarySetup",
+  "PaperB.RamExitSummarySweepZero",
+  "PaperB.RamExitSummaryWordCodec",
+]
+needs = ["ProofStage07"]
+
+[[lean_lib]]
+name = "ProofStage09"
+roots = [
+  "PaperB.ActualOnlineOracle",
+]
+needs = ["ProofStage08"]
+
+[[lean_lib]]
+name = "ProofStage11"
+roots = [
+  "PaperB.RamDepthSeekFrame",
+  "PaperB.RamDomBuild",
+  "PaperB.RamDomSkewStep",
+  "PaperB.RamSkewJumpAlign",
+  "PaperB.RamSkewJumpClimb",
+  "PaperB.SkewJumpLCA",
+]
+needs = ["ProofStage09"]
+
+[[lean_lib]]
+name = "ProofStage12"
+roots = [
+  "PaperB.RamDomAndStaticTree",
+]
+needs = ["ProofStage11"]
+
+[[lean_lib]]
+name = "ProofStage13"
+roots = [
+  "PaperB.RamForestDictSort",
+]
+needs = ["ProofStage12"]
+
+[[lean_lib]]
+name = "ProofStage14"
+roots = [
+  "PaperB.RamForestSweepBase",
+  "PaperB.RamForestSweepInit",
+  "PaperB.RamForestSweepScan",
+  "PaperB.RamForestSweepStage2c",
+]
+needs = ["ProofStage13"]
+
+[[lean_lib]]
+name = "ProofStage15"
+roots = [
+  "PaperB.RamForestSweepProbe",
+]
+needs = ["ProofStage14"]
+
+[[lean_lib]]
+name = "ProofStage16"
+roots = [
+  "PaperB.ForestCutoffRefinement",
+  "PaperB.OnlineForestCutoff",
+  "PaperB.RamBuildPrefix",
+  "PaperB.RamDataSliceAdapter",
+  "PaperB.RamForestCutoffClimb",
+  "PaperB.RamForestCutoffRowControl",
+  "PaperB.RamForestCutoffRowInput",
+  "PaperB.RamForestCutoffRowLoop",
+  "PaperB.RamForestCutoffSweep",
+  "PaperB.RamForestCutoffTest",
+  "PaperB.RamForestPredecessorCut",
+  "PaperB.RamForestRawBuild",
+  "PaperB.RamForestSweep",
+  "PaperB.RamForestSweepDriver",
+  "PaperB.RamForestSweepInsert",
+  "PaperB.RamForestSweepSearch",
+]
+needs = ["ProofStage15"]
+
+[[lean_lib]]
+name = "ProofStage17"
+roots = [
+  "PaperB.RamQuotientEmitter",
+]
+needs = ["ProofStage16"]
+
+[[lean_lib]]
+name = "ProofStage19"
+roots = [
+  "PaperB.RamExitSummaryCsr",
+]
+needs = ["ProofStage17"]
+moreLeanArgs = ["--threads=4"]
+
+[[lean_lib]]
+name = "ProofStage20"
+roots = [
+  "PaperB.RamExitSummaryCsrScatter",
+  "PaperB.RamExitSummaryKahnInner",
+  "PaperB.RamExitSummaryKahnOuter",
+  "PaperB.RamExitSummaryKahnPop",
+  "PaperB.RamExitSummaryKahnSeed",
+  "PaperB.RamExitSummaryStage1",
+  "PaperB.RamExitSummaryStage3",
+  "PaperB.RamExitSummarySweepAncestor",
+  "PaperB.RamExitSummarySweepLive",
+  "PaperB.RamExitSummaryTrigger",
+]
+needs = ["ProofStage19"]
+
+[[lean_lib]]
+name = "ProofStage21"
+roots = [
+  "PaperB.RamExitSummarySlices",
+]
+needs = ["ProofStage20"]
+
+[[lean_lib]]
+name = "ProofStage22"
+roots = [
+  "PaperB.RamExitSummaryBuild",
+  "PaperB.RamExitSummaryCopy",
+  "PaperB.RamExitSummaryEvalApply",
+  "PaperB.RamExitSummaryEvalFold",
+  "PaperB.RamExitSummaryEvalHeader",
+  "PaperB.RamExitSummaryEvalLoop",
+  "PaperB.RamExitSummaryEvalROM",
+  "PaperB.RamExitSummaryEvalSelect",
+  "PaperB.RamExitSummarySealBridge",
+  "PaperB.RamExitSummarySweepAAncestry",
+  "PaperB.RamExitSummarySweepAArc",
+  "PaperB.RamExitSummarySweepAArcDirect",
+  "PaperB.RamExitSummarySweepAArcFull",
+  "PaperB.RamExitSummarySweepADecode",
+  "PaperB.RamExitSummarySweepADirect",
+  "PaperB.RamExitSummarySweepAJoin",
+  "PaperB.RamExitSummarySweepALoop",
+  "PaperB.RamExitSummarySweepANext",
+  "PaperB.RamExitSummarySweepAOwner",
+  "PaperB.RamExitSummarySweepAPrepare",
+  "PaperB.RamExitSummarySweepAROM",
+  "PaperB.RamExitSummarySweepARun",
+  "PaperB.RamExitSummarySweepAWrite",
+  "PaperB.RamExitSummarySweepArc",
+  "PaperB.RamExitSummarySweepBCopy",
+  "PaperB.RamExitSummarySweepBFresh",
+  "PaperB.RamExitSummarySweepBJump",
+  "PaperB.RamExitSummarySweepBJumpFirst",
+  "PaperB.RamExitSummarySweepBJumpSecond",
+  "PaperB.RamExitSummarySweepBNode",
+  "PaperB.RamExitSummarySweepBPair",
+  "PaperB.RamExitSummarySweepBParent",
+  "PaperB.RamExitSummarySweepBParentHeader",
+  "PaperB.RamExitSummarySweepBParentPrepare",
+  "PaperB.RamExitSummarySweepBParentWrite",
+  "PaperB.RamExitSummarySweepBPrepare",
+  "PaperB.RamExitSummarySweepBROM",
+  "PaperB.RamExitSummarySweepBRun",
+  "PaperB.RamExitSummarySweepBTag",
+  "PaperB.RamExitSummarySweepCount",
+  "PaperB.RamExitSummarySweepMap",
+  "PaperB.RamExitSummarySweepROM",
+  "PaperB.RamExitSummarySweepRows",
+  "PaperB.RamExitSummarySweepRun",
+]
+needs = ["ProofStage21"]
+
+[[lean_lib]]
+name = "ProofStage23"
+roots = [
+  "PaperB.RamFamilyForestLoop",
+]
+needs = ["ProofStage22"]
+
+[[lean_lib]]
+name = "ProofStage24"
+roots = [
+  "PaperB.RamOracleQuery",
+]
+needs = ["ProofStage23"]
+
+[[lean_lib]]
+name = "ProofStage25"
+roots = [
+  "PaperB.RamPrefixAndForestLoop",
+  "PaperB.RamStaticReaderBridge",
+]
+needs = ["ProofStage24"]
+
+[[lean_lib]]
+name = "ProofStage26"
+roots = [
+  "PaperB.RamSealedPackerPrimitives",
+]
+needs = ["ProofStage25"]
+
+[[lean_lib]]
+name = "ProofStage27"
+roots = [
+  "PaperB.RamSealedIndexShift",
+]
+needs = ["ProofStage26"]
+
+[[lean_lib]]
+name = "ProofStage28"
+roots = [
+  "PaperB.RamSealedPacker",
+]
+needs = ["ProofStage27"]
+
+[[lean_lib]]
+name = "PaperB"
+roots = [
+  "PaperB.RamExitFamilyAdvance",
+  "PaperB.RamExitFamilyCopies",
+  "PaperB.RamExitFamilyEmitStage",
+  "PaperB.RamExitFamilyForestStage",
+  "PaperB.RamExitFamilyHeaders",
+  "PaperB.RamExitFamilyInduction",
+  "PaperB.RamExitFamilyInit",
+  "PaperB.RamExitFamilyKernels",
+  "PaperB.RamExitFamilyLayout",
+  "PaperB.RamExitFamilyLift",
+  "PaperB.RamExitFamilyLoop",
+  "PaperB.RamExitFamilyProgram",
+  "PaperB.RamExitFamilyRegisters",
+  "PaperB.RamExitFamilyRom",
+  "PaperB.RamExitFamilyStaged",
+  "PaperB.RamExitSummaryCertificate",
+  "PaperB.RamSealedOracleAssembly",
+  "PaperB.RamSealedOracleObservation",
+]
+needs = ["ProofStage28"]
+
+[[lean_lib]]
+name = "V14GlobalBeforeUniform"
+roots = [
+  "PaperB.EndpointDropPath",
+  "PaperB.LastExitIntervals",
+  "PaperB.OccurrenceEndpointRoute",
+  "PaperB.OccurrencePathExtrema",
+  "PaperB.PackedDropChildren",
+  "PaperB.PackedPairRecognition",
+  "PaperB.RamBlockMetadata",
+  "PaperB.RamBlockPack",
+  "PaperB.RamBlockScan",
+  "PaperB.RamBoundaryLevel",
+  "PaperB.RamCanonicalDropPack",
+  "PaperB.RamCanonicalDrops",
+  "PaperB.RamCompare",
+  "PaperB.RamCountLoop",
+  "PaperB.RamDecodeDropSetup",
+  "PaperB.RamDecodeDropStep",
+  "PaperB.RamDecodeDrops",
+  "PaperB.RamDropControl",
+  "PaperB.RamDropControlSetup",
+  "PaperB.RamDropRowRead",
+  "PaperB.RamDropSchedule",
+  "PaperB.RamDropSlotSelect",
+  "PaperB.RamDropThreshold",
+  "PaperB.RamDropWeightInputs",
+  "PaperB.RamEndpointRows",
+  "PaperB.RamEndpointScan",
+  "PaperB.RamEndpointSelect",
+  "PaperB.RamEulerDepthGather",
+  "PaperB.RamEulerEndpoints",
+  "PaperB.RamEulerLCA",
+  "PaperB.RamEulerLocalLevel",
+  "PaperB.RamEulerMicroQuery",
+  "PaperB.RamEulerMicroSetup",
+  "PaperB.RamEulerMiddleGuard",
+  "PaperB.RamEulerMiddleQuery",
+  "PaperB.RamEulerMiddleSetup",
+  "PaperB.RamEulerOwnerLookup",
+  "PaperB.RamEulerRangeQuery",
+  "PaperB.RamEulerScatterLoop",
+  "PaperB.RamEulerScatterRow",
+  "PaperB.RamEulerSelectMinimum",
+  "PaperB.RamEulerTableBuild",
+  "PaperB.RamExitBankView",
+  "PaperB.RamForestColumns",
+  "PaperB.RamForestDropColumns",
+  "PaperB.RamIntervalColumn",
+  "PaperB.RamJumpTableBuild",
+  "PaperB.RamKnownExitLink",
+  "PaperB.RamLadderConstructor",
+  "PaperB.RamLadderHead",
+  "PaperB.RamLadderHeights",
+  "PaperB.RamLadderOffer",
+  "PaperB.RamLadderOuter",
+  "PaperB.RamLadderPacked",
+  "PaperB.RamLadderRow",
+  "PaperB.RamLadderSize",
+  "PaperB.RamLadderSweep",
+  "PaperB.RamLayoutAccumulate",
+  "PaperB.RamLayoutCounter",
+  "PaperB.RamLayoutStraight",
+  "PaperB.RamLevelDescriptor",
+  "PaperB.RamLevelDispatch",
+  "PaperB.RamLevelHeader",
+  "PaperB.RamLevelQuery",
+  "PaperB.RamLevelSeal",
+  "PaperB.RamLevelSetup",
+  "PaperB.RamLevelTableBuild",
+  "PaperB.RamLinkedDropDecode",
+  "PaperB.RamMacroDoubleCell",
+  "PaperB.RamMacroPrepare",
+  "PaperB.RamMacroSparseLevels",
+  "PaperB.RamMacroSparseSeed",
+  "PaperB.RamMicroLevelRow",
+  "PaperB.RamMicroLevelShape",
+  "PaperB.RamMicroMinimumRow",
+  "PaperB.RamMicroPrepare",
+  "PaperB.RamMicroShapeDecode",
+  "PaperB.RamMicroShapeSweep",
+  "PaperB.RamMicroTableSetup",
+  "PaperB.RamNativeDropSlots",
+  "PaperB.RamOccurrenceBase",
+  "PaperB.RamOccurrenceBoard",
+  "PaperB.RamOccurrenceEndpoints",
+  "PaperB.RamOccurrenceExtrema",
+  "PaperB.RamOccurrenceInputs",
+  "PaperB.RamOccurrenceRead",
+  "PaperB.RamOccurrenceReadNative",
+  "PaperB.RamOccurrenceScan",
+  "PaperB.RamOccurrenceSelect",
+  "PaperB.RamOccurrenceTarget",
+  "PaperB.RamOccurrenceWeights",
+  "PaperB.RamOccurrenceWrite",
+  "PaperB.RamOrderedTreeBuild",
+  "PaperB.RamOwnerLookupComplete",
+  "PaperB.RamOwnerLookupFront",
+  "PaperB.RamOwnerLookupPlacement",
+  "PaperB.RamOwnerQueryAccess",
+  "PaperB.RamOwnerQueryCompile",
+  "PaperB.RamOwnerQueryOverlay",
+  "PaperB.RamOwnerQueryTrace",
+  "PaperB.RamOwnerRetainedAddress",
+  "PaperB.RamOwnerRetainedCertificate",
+  "PaperB.RamOwnerRetainedRead",
+  "PaperB.RamOwnerRetainedView",
+  "PaperB.RamOwnerRetention",
+  "PaperB.RamOwnerUniformQuery",
+  "PaperB.RamPackedLevelTable",
+  "PaperB.RamPackedMacroMinimum",
+  "PaperB.RamPackedMicroLevel",
+  "PaperB.RamPackedMicroMinimum",
+  "PaperB.RamPackedMicroTable",
+  "PaperB.RamPairBuiltTables",
+  "PaperB.RamPairCandidate",
+  "PaperB.RamPairCandidateArgs",
+  "PaperB.RamPairIntervals",
+  "PaperB.RamPairKey",
+  "PaperB.RamPairKeyArgs",
+  "PaperB.RamPairLabels",
+  "PaperB.RamPairQuerySetup",
+  "PaperB.RamPairRecognize",
+  "PaperB.RamPairResources",
+  "PaperB.RamPairStaticWindow",
+  "PaperB.RamPairTape",
+  "PaperB.RamPairTreeBuild",
+  "PaperB.RamPairTreeWindow",
+  "PaperB.RamQuotientArena",
+  "PaperB.RamQuotientComplete",
+  "PaperB.RamQuotientCopy",
+  "PaperB.RamQuotientCopyOps",
+  "PaperB.RamQuotientDirectory",
+  "PaperB.RamQuotientHeader",
+  "PaperB.RamQuotientHitArgs",
+  "PaperB.RamQuotientNativeBuild",
+  "PaperB.RamQuotientReader",
+  "PaperB.RamQuotientResident",
+  "PaperB.RamQuotientSeed",
+  "PaperB.RamQuotientSeedHeader",
+  "PaperB.RamQuotientSources",
+  "PaperB.RamQuotientWindows",
+  "PaperB.RamReadWindow",
+  "PaperB.RamSampledJumpCell",
+  "PaperB.RamSampledJumpRow",
+  "PaperB.RamSampledJumpTable",
+  "PaperB.RamStaticEulerSeal",
+  "PaperB.RamStaticEulerTables",
+  "PaperB.RamStaticLogTable",
+  "PaperB.RamStaticMacroTables",
+  "PaperB.RamStaticTreeBanks",
+  "PaperB.RamStaticTreeFinish",
+  "PaperB.RamStaticTreePacked",
+  "PaperB.RamStridedColumn",
+  "PaperB.RamTreeBuildCapacity",
+  "PaperB.RamTreeDimensions",
+  "PaperB.RamTreeEuler",
+  "PaperB.RamTreeLayoutInit",
+  "PaperB.RamTreeRecordBuild",
+  "PaperB.RamTreeRecordRow",
+  "PaperB.RamTreeSourceDirectory",
+  "PaperB.RamTreeStaticBuild",
+  "PaperB.RamTreeTableSizes",
+  "PaperB.RamTreeTraversal",
+  "PaperB.RamWeightedArguments",
+  "PaperB.RamWeightedBuild",
+  "PaperB.RamWeightedCall",
+  "PaperB.RamWeightedCommit",
+  "PaperB.RamWeightedDirectory",
+  "PaperB.RamWeightedFind",
+  "PaperB.RamWeightedGather",
+  "PaperB.RamWeightedInit",
+  "PaperB.RamWeightedMerge",
+  "PaperB.RamWeightedQuotientBuild",
+  "PaperB.RamWeightedScan",
+  "PaperB.RamWeightedSlices",
+  "PaperB.RamWeightedSort",
+  "PaperB.RamWeightedSortPrepare",
+  "PaperB.RamWeightedStaticQuery",
+  "PaperB.RamWeightedStaticTree",
+  "PaperB.RamWeightedTreeEuler",
+  "PaperB.RamWeightedTreeRecords",
+  "PaperB.RamWeightedWindow",
+  "PaperB.StaticBirthDepth",
+  "PaperB.StaticBlockMinimum",
+  "PaperB.StaticDropChildren",
+  "PaperB.StaticDropRange",
+  "PaperB.StaticEndpointDrops",
+  "PaperB.StaticEulerColumns",
+  "PaperB.StaticEulerLCA",
+  "PaperB.StaticEulerLevel",
+  "PaperB.StaticEulerOffsets",
+  "PaperB.StaticEulerTrace",
+  "PaperB.StaticExtendedLadders",
+  "PaperB.StaticForestPair",
+  "PaperB.StaticLadderHeights",
+  "PaperB.StaticLadderLayout",
+  "PaperB.StaticLadderPacking",
+  "PaperB.StaticLookupBudget",
+  "PaperB.StaticMicroLevel",
+  "PaperB.StaticMicroMinimum",
+  "PaperB.StaticOccurrenceTree",
+  "PaperB.StaticReconstruction",
+  "PaperB.StaticReconstructionPath",
+  "PaperB.StaticSparseMinimum",
+  "PaperB.StaticUnitRangeMinimum",
+  "PaperB.TreeLookupExistence",
+  "PaperB.WeightedOrder",
+  "PaperB.WeightedUnionForest",
+  "PaperB.WeightedUnionStep",
+  "PaperB.WeightedUnionSweep",
+]
+needs = ["PaperB"]
+
+[[lean_lib]]
+name = "V14UniformMachine"
+roots = [
+  "PaperB.RamOwnerUniformVM",
+  "PaperB.RamV14QueryDispatch",
+]
+needs = ["V14GlobalBeforeUniform"]
+
+[[lean_lib]]
+name = "V14SingleOwner"
+roots = [
+  "PaperB.RamForestFinishBanks",
+  "PaperB.RamForestHandoff",
+  "PaperB.RamOwnerBuildRetain",
+  "PaperB.RamOwnerCallEntry",
+  "PaperB.RamOwnerCompleteIter",
+  "PaperB.RamOwnerExitEntry",
+  "PaperB.RamOwnerExitGraphEntry",
+  "PaperB.RamOwnerExitHandoff",
+  "PaperB.RamOwnerExitPipeline",
+  "PaperB.RamOwnerExitProducer",
+  "PaperB.RamOwnerExitROM",
+  "PaperB.RamOwnerExitSetup",
+  "PaperB.RamOwnerExitSlice",
+  "PaperB.RamOwnerExitStage",
+  "PaperB.RamOwnerGraphROM",
+  "PaperB.RamOwnerIteration",
+  "PaperB.RamOwnerLiveForest",
+  "PaperB.RamOwnerLiveStage",
+  "PaperB.RamOwnerLookupHandoff",
+  "PaperB.RamOwnerPackedForest",
+  "PaperB.RamOwnerPayload",
+  "PaperB.RamOwnerPrefixSources",
+  "PaperB.RamOwnerReaderEntry",
+  "PaperB.RamOwnerRetentionEntry",
+  "PaperB.RamOwnerReturn",
+  "PaperB.RamOwnerSourceControls",
+  "PaperB.RamOwnerSourceCopy",
+  "PaperB.RamOwnerSourceTrace",
+]
+needs = ["V14UniformMachine"]
+
+[[lean_lib]]
+name = "V14OwnerFamily"
+roots = [
+  "PaperB.RamDomEuler",
+  "PaperB.RamGlobalStaticTree",
+  "PaperB.RamOwnerFamilyLoop",
+  "PaperB.RamReducibleDFS",
+  "PaperB.RamReducibleFilter",
+  "PaperB.RamV14GlobalBuild",
+  "PaperB.RamV14GlobalPack",
+  "PaperB.RamV14GlobalRedirect",
+]
+needs = ["V14SingleOwner"]
+
+[[lean_lib]]
+name = "PalomarChallengeV14"
+
+[[lean_lib]]
+name = "PalomarSolutionV14"
+needs = ["V14OwnerFamily"]

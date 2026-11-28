@@ -1,0 +1,6 @@
+{
+  "challenge_module": "PalomarChallengeV14",
+  "solution_module": "PalomarSolutionV14",
+  "theorem_names": ["PaperB.Palomar.twoFailureOracleV14"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
