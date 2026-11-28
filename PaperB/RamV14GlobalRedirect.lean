@@ -667,7 +667,7 @@ private theorem stride3_step_sim {bits rawCap sWork bIn bWork : Nat}
       have hShapeFin : (code.map shapeOfInstr)[
           (⟨s.pc, by simpa using hkLt⟩ : Fin (code.map shapeOfInstr).size)] = shapeOfInstr op :=
         hShapeAt
-      simpa only [hShapeFin] using hsp.2
+      cases hs : shapeOfInstr op <;> simpa only [hShapeFin, hs] using hsp.2
     let prog := stride3Code filtBaseW tmpOf code
     have hProgSz : prog.size = 3 * code.size + 1 := stride3Code_size filtBaseW tmpOf code
     have hFetch0 : ∀ {op0 : Instr bits 16},
