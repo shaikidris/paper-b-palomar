@@ -536,8 +536,13 @@ abbrev layout16 (bits inputCap workCap : Nat)
 def rawDagInputCap (n m : Nat) : Nat := 4 + n + m
 
 theorem rawDagInputCap_le (n m : Nat) : rawDagInputCap n m ≤ 4 * (n + m + 1) := by
-  unfold rawDagInputCap
-  omega
+  calc
+    rawDagInputCap n m = (n + m) + 4 := by
+      simp only [rawDagInputCap, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    _ ≤ 4 * (n + m) + 4 := by
+      apply Nat.add_le_add_right
+      simpa only [Nat.one_mul] using Nat.mul_le_mul_right (n + m) (by decide : 1 ≤ 4)
+    _ = 4 * (n + m + 1) := by simp only [Nat.mul_add, Nat.mul_one]
 
 /-- Cumulative CSR outgoing-arc prefix offset `outPrefix g u`. -/
 def outPrefix (g : Digraph) : Nat → Nat
@@ -574,8 +579,10 @@ def rawInputWords (bits : Nat) (g : Digraph) (r : Fin g.vertexCount) : Array (Wo
 theorem rawInputWords_size (bits : Nat) (g : Digraph) (r : Fin g.vertexCount) :
     (rawInputWords bits g r).size = rawDagInputCap g.vertexCount g.arcCount := by
   unfold rawInputWords rawDagInputCap
-  simp [Array.size_append, outTargetsList_length]
-  omega
+  simp only [Array.size_append, Array.size_map, Array.size_ofFn,
+    List.size_toArray, outTargetsList_length]
+  change 3 + (g.vertexCount + 1) + g.arcCount = 4 + g.vertexCount + g.arcCount
+  rw [← Nat.add_assoc 3 g.vertexCount 1, Nat.add_right_comm 3 g.vertexCount 1]
 
 /-- Construct an `Input` directly from `(g, r)` whenever `rawDagInputCap n m ≤ 2 ^ bits`. -/
 def rawInputOfDigraph {bits workCap : Nat} (g : Digraph) (r : Fin g.vertexCount)

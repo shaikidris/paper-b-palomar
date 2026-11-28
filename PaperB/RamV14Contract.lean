@@ -144,8 +144,11 @@ theorem masterWorkCapV14_fits (n m : Nat) :
   Nat.le_of_lt (masterWorkCapV14_lt n m)
 
 theorem masterV14_h64 (n m : Nat) :
-    64 ≤ 2 ^ wordBits oracleWordSlackV14 n m :=
-  Nat.le_of_lt (Nat.lt_of_le_of_lt (by unfold masterWorkCapV14; omega) (masterWorkCapV14_lt n m))
+    64 ≤ 2 ^ wordBits oracleWordSlackV14 n m := by
+  have hMin : 64 ≤ masterWorkCapV14 n m :=
+    Nat.le_trans (by decide : 64 ≤ 250000)
+      (Nat.le_mul_of_pos_right _ (Nat.succ_pos (n + m)))
+  exact Nat.le_of_lt (Nat.lt_of_le_of_lt hMin (masterWorkCapV14_lt n m))
 
 theorem masterV14_h32 (n m : Nat) :
     32 ≤ 2 ^ wordBits oracleWordSlackV14 n m :=
