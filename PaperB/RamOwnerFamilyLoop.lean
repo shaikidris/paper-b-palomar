@@ -2854,7 +2854,7 @@ private theorem setupRetainOps_eq_parts {bits : Nat} (hWide : 5969 < 2 ^ bits) :
     setupRetainOps (bits := bits) hWide =
       setupRetainP1 hWide ++ setupRetainP2 hWide ++ setupRetainP3 hWide := rfl
 
-attribute [irreducible] mulConstOps
+attribute [local irreducible] mulConstOps
 
 private theorem setupRetainP1_spec {bits inputCap workCap : Nat}
     {hi : inputCap ≤ 2 ^ bits} {hw : workCap ≤ 2 ^ bits}
@@ -3598,7 +3598,7 @@ private theorem dirUpdateOps_spec {bits inputCap workCap : Nat}
   · rw [hJ_cell, ite_eq_left rfl]
   · intro a ha1 ha2 ha3; rw [hJ_cell, ite_eq_right ha3, ite_eq_right ha2, ite_eq_right ha1]
 
-attribute [irreducible] realOwnerCode vPreCode vBuildCode vRetainCode
+attribute [local irreducible] realOwnerCode vPreCode vBuildCode vRetainCode
   initOps prepOps setupPreOps prepHeadCopyOps prepTailCopyOps prepRawSrcOps prepRawHeadOps
   finishPreSetupOps setupLookupOps setupRetainOps prepDescCopyOps prepPayCopyOps dirUpdateOps
   nextIterOps epiOps
