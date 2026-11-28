@@ -4575,7 +4575,7 @@ local elab "prove_nsj15" : tactic => withMainContext do
       closeMainGoal `prove_nsj15 pf
   | _ => throwError "prove_nsj15 expected NoStoreJumps15 goal"
 
-private partial def solveZipForall (g : MVarId) (items : List (Nat × Expr))
+private meta partial def solveZipForall (g : MVarId) (items : List (Nat × Expr))
     (mkItemProof : MVarId → Nat → Expr → MetaM (Option Expr)) : MetaM (List MVarId) := do
   match items with
   | [] =>
