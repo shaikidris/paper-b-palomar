@@ -200,7 +200,7 @@ def fromOriginal (g : Digraph) (r : Fin g.vertexCount)
     (rootReach : g.InitiallyReachable r r)
     (rootDom : ∀ d, g.Dominates r d r ↔ d = r) : OriginalReader g r :=
   let out := EX15.runGraph g r hacyc
-  ofScan (α := EX15.OriginalOccurrence g) (s := out.state)
+  ofScan (α := EX15.OriginalOccurrence g) (R := EX15.graphRegion g.vertexCount) (s := out.state)
     (by
       obtain ⟨F, I, P, _⟩ := EX15.runGraph_spec g r hacyc hL rootReach rootDom
       exact ⟨F, I, P⟩)

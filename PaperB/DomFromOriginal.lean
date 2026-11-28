@@ -203,7 +203,7 @@ abbrev GraphAcyclic (g : Digraph) : Prop := by
   | exact Digraph.IsAcyclic g
   | exact IsAcyclic g
 
-private abbrev graphRegion (n : Nat) : JumpWordRegion := by
+abbrev graphRegion (n : Nat) : JumpWordRegion := by
   first
   | exact ConcreteInit.region n
   | exact JumpRegionInit.region n

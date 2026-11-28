@@ -1670,7 +1670,7 @@ theorem run_build_prefix_mode {bits inputCap workCap : Nat}
     rw [dagReachKahnPhase_code]; exact hRun1
   obtain ⟨s12, _, h12Regs, h12Data, hRun12, _, _⟩ :=
     run_linked_pair (dagReachKahnPhase h5) (copyDenseInPhase hw hTen).code
-      (by simp [copyDenseInPhase, copyDenseInCode]) hRun1' hRun2
+      (by rw [copyDenseInPhase_code]; simp [copyDenseInCode]) hRun1' hRun2
   have h12Dsz : s12.data.size = workCap := by rw [h12Data, h2Dsz]
   have h12_0 : s12.data[0]? = some ⟨prefixDenseInBase workCap, three_quarter_lt_pow2 hw hTen⟩ := by
     rw [h12Data]; exact h2_0

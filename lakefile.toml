@@ -469,11 +469,21 @@ roots = [
 needs = ["ProofStage16"]
 
 [[lean_lib]]
-name = "ProofStage19"
-roots = [
-  "PaperB.RamExitSummaryCsr",
-]
+name = "ExitSummaryCsrCountLoop"
+roots = ["PaperB.RamExitSummaryCsrCountLoop"]
 needs = ["ProofStage17"]
+moreLeanArgs = ["--threads=4"]
+
+[[lean_lib]]
+name = "ExitSummaryCsrCount"
+roots = ["PaperB.RamExitSummaryCsrCount"]
+needs = ["ExitSummaryCsrCountLoop"]
+moreLeanArgs = ["--threads=4"]
+
+[[lean_lib]]
+name = "ProofStage19"
+roots = ["PaperB.RamExitSummaryCsr"]
+needs = ["ExitSummaryCsrCount"]
 moreLeanArgs = ["--threads=4"]
 
 [[lean_lib]]

@@ -112,7 +112,7 @@ variable {bits inputCap workCap : Nat}
 variable {hi : inputCap ≤ 2 ^ bits} {hw : workCap ≤ 2 ^ bits}
 local notation "DomL" => layout bits inputCap workCap hi hw
 
-private theorem kahnLoopInstrs_nonHalt (h100 : 100 ≤ 2 ^ bits) :
+theorem kahnLoopInstrs_nonHalt (h100 : 100 ≤ 2 ^ bits) :
     (kahnLoopInstrs (bits := bits) h100).all (nonHalt (L := DomL)) = true := by
   unfold kahnLoopInstrs
   refine list_all_append_true _ _ _ ?_ (list_all_append_true _ _ _ ?_ ?_)

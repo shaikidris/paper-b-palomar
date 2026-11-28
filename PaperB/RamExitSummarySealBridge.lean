@@ -125,8 +125,7 @@ theorem sealedPlaced_of_valuesWords {bits endpoints : Nat}
   let v : Fin prior.size := ⟨j.val / 6, by have := j.isLt; omega⟩
   have hkLt : j.val % 6 < 6 := Nat.mod_lt _ (by decide)
   have hMod : 6 * v.val + j.val % 6 = j.val := by dsimp only [v]; omega
-  unfold SealedPriorBase.serialize
-  rw [Array.getElem_ofFn]
+  simp only [SealedPriorBase.serialize, Array.getElem_ofFn]
   change mem[pBase + j.val]'_ =
     if hk : j.val % 6 < 3 then
       (intervalCodec wFit.tags).encode ((prior[v.val]'(v.isLt)).getD BuiltExit.zero).x0
