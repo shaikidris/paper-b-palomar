@@ -223,7 +223,7 @@ The local halt becomes the jump back to the caller. -/
 def install (caller : Program L) (site returnPC : Nat) (siteFits : site < caller.size) :
     Program L :=
   caller.set site (.goto caller.size) siteFits ++
-    ((phase : Phase L).code.map (relocateInstr caller.size)).set phase.haltPC
+    ((phase : Phase L).code.map (relocateInstr caller.size)).set (phase : Phase L).haltPC
       (.goto returnPC) (by simpa only [Array.size_map] using (phase : Phase L).haltFits)
 
 theorem fetch_before_call (caller : Program L) {site returnPC j : Nat}
