@@ -328,10 +328,10 @@ private theorem not_lt_of_val_ge {a b aVal bVal : Nat}
 private theorem eq_of_eq_both {a b c : Nat} (h1 : a = c) (h2 : b = c) : a = b :=
   h1.trans h2.symm
 
-private def getNatLit? (e : Expr) : Option Nat :=
+private meta def getNatLit? (e : Expr) : Option Nat :=
   e.rawNatLit? <|> e.nat?
 
-private partial def unfoldDeep (e : Expr) : MetaM (Option Expr) := do
+private meta partial def unfoldDeep (e : Expr) : MetaM (Option Expr) := do
   match e with
   | .proj structName idx inner =>
       if let some inner' ← unfoldDeep inner then
@@ -343,35 +343,35 @@ private partial def unfoldDeep (e : Expr) : MetaM (Option Expr) := do
         return some (← whnfCore e')
       else return none
 
-private def foldAdd (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
+private meta def foldAdd (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
   let some x := getNatLit? aN | throwError "foldAdd expected nat literal, got {aN}"
   let some y := getNatLit? bN | throwError "foldAdd expected nat literal, got {bN}"
   let sumE := mkNatLit (x + y)
   let hSum ← mkExpectedTypeHint (← mkEqRefl sumE) (← mkEq (← mkAppM ``Nat.add #[aN, bN]) sumE)
   return (sumE, ← mkAppM ``add_eq_add_eval #[aEq, bEq, hSum])
 
-private def foldMul (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
+private meta def foldMul (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
   let some x := getNatLit? aN | throwError "foldMul expected nat literal, got {aN}"
   let some y := getNatLit? bN | throwError "foldMul expected nat literal, got {bN}"
   let prodE := mkNatLit (x * y)
   let hProd ← mkExpectedTypeHint (← mkEqRefl prodE) (← mkEq (← mkAppM ``Nat.mul #[aN, bN]) prodE)
   return (prodE, ← mkAppM ``mul_eq_mul_eval #[aEq, bEq, hProd])
 
-private def foldSub (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
+private meta def foldSub (aN bN aEq bEq : Expr) : MetaM (Expr × Expr) := do
   let some x := getNatLit? aN | throwError "foldSub expected nat literal, got {aN}"
   let some y := getNatLit? bN | throwError "foldSub expected nat literal, got {bN}"
   let diffE := mkNatLit (x - y)
   let hDiff ← mkExpectedTypeHint (← mkEqRefl diffE) (← mkEq (← mkAppM ``Nat.sub #[aN, bN]) diffE)
   return (diffE, ← mkAppM ``sub_eq_sub_eval #[aEq, bEq, hDiff])
 
-private def foldSucc (aN aEq : Expr) : MetaM (Expr × Expr) := do
+private meta def foldSucc (aN aEq : Expr) : MetaM (Expr × Expr) := do
   let some x := getNatLit? aN | throwError "foldSucc expected nat literal, got {aN}"
   let sumE := mkNatLit (x + 1)
   let hSum ← mkExpectedTypeHint (← mkEqRefl sumE) (← mkEq (← mkAppM ``Nat.add #[aN, mkNatLit 1]) sumE)
   return (sumE, ← mkAppM ``succ_eq_succ_eval #[aEq, hSum])
 
 mutual
-private partial def normNat (n : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
+private meta partial def normNat (n : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
   if let some res := (← cache.get).get? n then return res
   let res ← do
     if let some v := getNatLit? n then
@@ -431,7 +431,7 @@ private partial def normNat (n : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr �
   cache.modify (·.insert n res)
   return res
 
-private partial def normListLen (l : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
+private meta partial def normListLen (l : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
   let key ← mkAppM ``List.length #[l]
   if let some res := (← cache.get).get? key then return res
   let res ← do
@@ -485,7 +485,7 @@ private partial def normListLen (l : Expr) (cache : IO.Ref (Std.HashMap Expr (Ex
   cache.modify (·.insert key res)
   return res
 
-private partial def normArraySize (a : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
+private meta partial def normArraySize (a : Expr) (cache : IO.Ref (Std.HashMap Expr (Expr × Expr))) : MetaM (Expr × Expr) := do
   let key ← mkAppM ``Array.size #[a]
   if let some res := (← cache.get).get? key then return res
   let res ← do

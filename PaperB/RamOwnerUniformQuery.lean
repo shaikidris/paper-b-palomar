@@ -4305,16 +4305,16 @@ private theorem list_map_congr {α β : Type _} (f : α → β) (a c : List α) 
 section Norm15
 open Lean Meta Elab Tactic
 
-private def mkCons (ty x xs : Expr) : Expr :=
+private meta def mkCons (ty x xs : Expr) : Expr :=
   mkApp3 (mkConst ``List.cons [Level.zero]) ty x xs
 
-private def mkNil (ty : Expr) : Expr :=
+private meta def mkNil (ty : Expr) : Expr :=
   mkApp (mkConst ``List.nil [Level.zero]) ty
 
-private def mkRefl0 (ty a : Expr) : Expr :=
+private meta def mkRefl0 (ty a : Expr) : Expr :=
   mkApp2 (mkConst ``Eq.refl [Level.succ Level.zero]) ty a
 
-private def mkListAppendProof (elemTy : Expr) (xs ys : List Expr) (ysExpr : Expr) :
+private meta def mkListAppendProof (elemTy : Expr) (xs ys : List Expr) (ysExpr : Expr) :
     Expr × List Expr × Expr × Expr :=
   match xs with
   | [] =>
@@ -4327,7 +4327,7 @@ private def mkListAppendProof (elemTy : Expr) (xs ys : List Expr) (ysExpr : Expr
       let pf := mkAppN (mkConst ``list_append_cons_congr [Level.zero]) #[elemTy, x, restE, ysExpr, zsE, hRest]
       (consZs, x :: zs, consZs, pf)
 
-private def mkListSetProof (elemTy : Expr) (xs : List Expr) (idx : Nat) (v : Expr) :
+private meta def mkListSetProof (elemTy : Expr) (xs : List Expr) (idx : Nat) (v : Expr) :
     List Expr × Expr × Expr :=
   match xs, idx with
   | [], _ =>
@@ -4347,7 +4347,7 @@ private def mkListSetProof (elemTy : Expr) (xs : List Expr) (idx : Nat) (v : Exp
       (x :: ys, resE, pf)
 
 mutual
-private partial def evalNatWithProof (e : Expr) : MetaM (Nat × Expr) := do
+private meta partial def evalNatWithProof (e : Expr) : MetaM (Nat × Expr) := do
   let e ← whnfCore e
   if let some n := e.rawNatLit? then
     return (n, mkRefl0 (mkConst ``Nat) e)
@@ -4409,7 +4409,7 @@ private partial def evalNatWithProof (e : Expr) : MetaM (Nat × Expr) := do
           return (n, mkRefl0 (mkConst ``Nat) (mkNatLit n))
         throwError "evalNatWithProof stuck on {← ppExpr e}"
 
-private partial def evalInstrWithProof (e : Expr) : MetaM (Expr × Expr) := do
+private meta partial def evalInstrWithProof (e : Expr) : MetaM (Expr × Expr) := do
   let e ← whnfCore e
   match_expr e with
   | Instr.goto bits regs target =>
@@ -4432,7 +4432,7 @@ private partial def evalInstrWithProof (e : Expr) : MetaM (Expr × Expr) := do
       else
         return (e, ← mkEqRefl e)
 
-private partial def mkListMapProof (α β f : Expr) (xs : List Expr) : MetaM (List Expr × Expr × Expr) := do
+private meta partial def mkListMapProof (α β f : Expr) (xs : List Expr) : MetaM (List Expr × Expr × Expr) := do
   match xs with
   | [] =>
       let nilB := mkNil β
@@ -4446,7 +4446,7 @@ private partial def mkListMapProof (α β f : Expr) (xs : List Expr) : MetaM (Li
       let pf := mkAppN (mkConst ``list_map_cons_congr [Level.zero, Level.zero]) #[α, β, f, x, restE, y, ysExpr, hy, hRest]
       return (y :: ys, consY, pf)
 
-private partial def evalListWithProof (e : Expr) : MetaM (List Expr × Expr × Expr × Expr) := do
+private meta partial def evalListWithProof (e : Expr) : MetaM (List Expr × Expr × Expr × Expr) := do
   let e ← whnfCore e
   if let .proj `Array 0 inner := e then
     return ← evalArrWithProof inner
@@ -4476,7 +4476,7 @@ private partial def evalListWithProof (e : Expr) : MetaM (List Expr × Expr × E
       else
         throwError "evalListWithProof stuck on {← ppExpr e}"
 
-private partial def evalArrWithProof (e : Expr) : MetaM (List Expr × Expr × Expr × Expr) := do
+private meta partial def evalArrWithProof (e : Expr) : MetaM (List Expr × Expr × Expr × Expr) := do
   let e ← whnfCore e
   match_expr e with
   | Array.mk _ xs => evalListWithProof xs
@@ -4509,7 +4509,7 @@ private partial def evalArrWithProof (e : Expr) : MetaM (List Expr × Expr × Ex
         throwError "evalArrWithProof stuck on {← ppExpr e}"
 end
 
-private def mkForallMem (α predE : Expr) (xs : List Expr) (mkElemProof : Expr → MetaM Expr) :
+private meta def mkForallMem (α predE : Expr) (xs : List Expr) (mkElemProof : Expr → MetaM Expr) :
     MetaM Expr := do
   let rec go : List Expr → MetaM (Expr × Expr)
     | [] =>
@@ -4522,11 +4522,11 @@ private def mkForallMem (α predE : Expr) (xs : List Expr) (mkElemProof : Expr �
   let (_, pf) ← go xs
   return pf
 
-private def mkDecideTrue (propExpr : Expr) : MetaM Expr := do
+private meta def mkDecideTrue (propExpr : Expr) : MetaM Expr := do
   let inst ← synthInstance (mkApp (mkConst ``Decidable) propExpr)
   return mkApp3 (mkConst ``of_decide_eq_true) propExpr inst (mkRefl0 (mkConst ``Bool) (mkConst ``true))
 
-private def mkJumpsInBounds15Proof (bitsExpr : Expr) (lo hi : Nat) (x : Expr) :
+private meta def mkJumpsInBounds15Proof (bitsExpr : Expr) (lo hi : Nat) (x : Expr) :
     MetaM Expr := do
   match_expr x with
   | Instr.branchLt _ _ _ _ a b =>
@@ -4545,7 +4545,7 @@ private def mkJumpsInBounds15Proof (bitsExpr : Expr) (lo hi : Nat) (x : Expr) :
       let target := mkAppN (mkConst ``jumpsInBounds15) #[bitsExpr, mkNatLit lo, mkNatLit hi, x]
       mkExpectedTypeHint (mkConst ``True.intro) target
 
-private def mkNoJumpTo15Proof (bitsExpr : Expr) (target : Nat) (y : Expr) : MetaM Expr := do
+private meta def mkNoJumpTo15Proof (bitsExpr : Expr) (target : Nat) (y : Expr) : MetaM Expr := do
   match_expr y with
   | Instr.branchLt _ _ _ _ a b =>
       let neA ← mkDecideTrue (mkApp (mkConst ``Not) (mkApp3 (mkConst ``Eq [Level.succ Level.zero]) (mkConst ``Nat) a (mkNatLit target)))

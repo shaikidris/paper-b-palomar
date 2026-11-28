@@ -1641,22 +1641,22 @@ private theorem returningBlock_size {bits : Nat} {L : Layout bits} (body : Progr
 section MetaSize
 open Lean Elab Tactic Meta
 
-private def foldNatAdd (a b : Expr) : Expr :=
+private meta def foldNatAdd (a b : Expr) : Expr :=
   match a.nat?, b.nat? with | some x, some y => mkNatLit (x + y) | _, _ => mkNatAdd a b
 
-private def foldNatSub (a b : Expr) : Expr :=
+private meta def foldNatSub (a b : Expr) : Expr :=
   match a.nat?, b.nat? with | some x, some y => mkNatLit (x - y) | _, _ => mkApp2 (mkConst ``Nat.sub) a b
 
-private def foldNatMul (a b : Expr) : Expr :=
+private meta def foldNatMul (a b : Expr) : Expr :=
   match a.nat?, b.nat? with | some x, some y => mkNatLit (x * y) | _, _ => mkNatMul a b
 
-private def foldNatMin (a b : Expr) : MetaM Expr := do
+private meta def foldNatMin (a b : Expr) : MetaM Expr := do
   match a.nat?, b.nat? with
   | some x, some y => return mkNatLit (min x y)
   | _, _ => mkAppM ``Min.min #[a, b]
 
 mutual
-private partial def natExprProof (e : Expr) : MetaM (Expr × Expr) := do
+private meta partial def natExprProof (e : Expr) : MetaM (Expr × Expr) := do
   let e' ← whnfCore e
   let fn := e'.getAppFn
   let args := e'.getAppArgs
@@ -1689,7 +1689,7 @@ private partial def natExprProof (e : Expr) : MetaM (Expr × Expr) := do
     return (foldNatSub lVal rVal, ← mkCongr (← mkCongrArg (mkConst ``Nat.sub) lPf) rPf)
   | _ => return (e', ← mkEqRefl e')
 
-private partial def listLenProof (lenExpr : Expr) : MetaM (Expr × Expr) := do
+private meta partial def listLenProof (lenExpr : Expr) : MetaM (Expr × Expr) := do
   let some (_, lst) := lenExpr.app2? ``List.length | throwError "expected List.length: {lenExpr}"
   let lst ← whnfCore lst
   let fn := lst.getAppFn
@@ -1725,7 +1725,7 @@ private partial def listLenProof (lenExpr : Expr) : MetaM (Expr × Expr) := do
     else
       return (lenExpr, ← mkEqRefl lenExpr)
 
-private partial def progSizeProof (sizeExpr : Expr) : MetaM (Expr × Expr) := do
+private meta partial def progSizeProof (sizeExpr : Expr) : MetaM (Expr × Expr) := do
   let some (_, arr) := sizeExpr.app2? ``Array.size | throwError "expected Array.size: {sizeExpr}"
   let arr ← whnfCore arr
   let fn := arr.getAppFn
