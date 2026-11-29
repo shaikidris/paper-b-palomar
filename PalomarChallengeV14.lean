@@ -195,70 +195,17 @@ def writeReg (s : State L) (r : Fin L.registerCount) (w : Word bits) :
     regs := s.regs.set r.val w h
     regs_size := by simp only [Array.size_set, s.regs_size] }
 
-def advance (code : Program L) (s : State L) (pc : Nat) :
-    Option (Transition L) :=
-  if pc < code.size then some (.next { s with pc := pc }) else none
-
 /-- Unsigned right shift by one: exact natural division, without wraparound. -/
 def shr1Word (w : Word bits) : Word bits :=
   ⟨w.val / 2, Nat.lt_of_le_of_lt (Nat.div_le_self w.val 2) w.isLt⟩
-
-/-- Reject an invalid fetch, memory access, or chosen successor PC. -/
-def step (code : Program L) (input : Input L) (s : State L) :
-    Option (Transition L) := do
-  let instr ← code[s.pc]?
-  let put (dst : Fin L.registerCount) (w : Word bits) :=
-    advance code (writeReg s dst w) (s.pc + 1)
-  match instr with
-  | .imm dst w => put dst w
-  | .mov dst src => put dst (readReg s src)
-  | .add dst x y => put dst (add (readReg s x) (readReg s y))
-  | .sub dst x y => put dst (sub (readReg s x) (readReg s y))
-  | .band dst x y => put dst (band (readReg s x) (readReg s y))
-  | .loadInput dst addr => do
-    let w ← input.words[(readReg s addr).val]?
-    put dst w
-  | .loadData dst addr => do
-    let w ← s.data[(readReg s addr).val]?
-    put dst w
-  | .storeData addr src =>
-    let i := (readReg s addr).val
-    if h : i < s.data.size then
-      advance code
-        { s with
-          data := s.data.set i (readReg s src) h
-          data_size := by simp only [Array.size_set, s.data_size] }
-        (s.pc + 1)
-    else none
-  | .branchLt x y ltPC gePC =>
-    advance code s (if ltb (readReg s x) (readReg s y) then ltPC else gePC)
-  | .goto target => advance code s target
-  | .halt => some (.halted s)
-  | .shr1 dst src => put dst (shr1Word (readReg s src))
 
 structure Result {bits : Nat} (L : Layout bits) where
   finalState : State L
   executed : Nat
 
-/-- Return a result only on halt. Halt counts as one executed instruction. -/
-def run (code : Program L) (input : Input L) :
-    Nat → State L → Option (Result L)
-  | 0, _ => none
-  | n + 1, s =>
-    match step code input s with
-    | none => none
-    | some (.halted t) => some ⟨t, 1⟩
-    | some (.next t) =>
-      match run code input n t with
-      | none => none
-      | some r => some { r with executed := r.executed + 1 }
-
 /-- Model word slots only: input, data, and registers; excludes code and PC. -/
 def storageWords (input : Input L) (s : State L) : Nat :=
   input.words.size + s.data.size + s.regs.size
-
-def footprint (L : Layout bits) : Nat :=
-  L.inputCap + L.workCap + L.registerCount
 
 end PaperB.RamProgram
 
@@ -274,29 +221,6 @@ theorem one_le_L (n : Nat) : 1 ≤ L n :=
 counts arc occurrences, including parallel arcs. -/
 def wordBits (wordSlack n m : Nat) : Nat :=
   L (n + m) + wordSlack
-
-/-- `L s` is the ceiling of `log₂ (s + 2)`, so for fixed `wordSlack`
-these bounds give Θ(log(n + m + 2)) bits uniformly in `n` and `m`,
-including the single-vertex case. -/
-theorem wordBits_bounds (wordSlack n m : Nat) :
-    L (n + m) ≤ wordBits wordSlack n m ∧
-    wordBits wordSlack n m ≤ (wordSlack + 1) * L (n + m) := by
-  constructor
-  · unfold wordBits
-    exact Nat.le_add_right _ _
-  · calc
-      wordBits wordSlack n m = wordSlack + L (n + m) :=
-        Nat.add_comm (L (n + m)) wordSlack
-      _ = wordSlack * 1 + L (n + m) := by rw [Nat.mul_one]
-      _ ≤ wordSlack * L (n + m) + L (n + m) :=
-        Nat.add_le_add_right (Nat.mul_le_mul_left wordSlack (one_le_L (n + m))) _
-      _ = (wordSlack + 1) * L (n + m) := by rw [Nat.add_mul, Nat.one_mul]
-
-/-- The single-vertex, zero-arc input uses two base bits. -/
-theorem wordBits_single_vertex (wordSlack : Nat) :
-    wordBits wordSlack 1 0 = 2 + wordSlack := by
-  have h : L (1 + 0) = 2 := by decide
-  rw [wordBits, h]
 
 /-- The immutable index has only layout metadata and a flat word payload. -/
 structure WordIndex where
@@ -370,21 +294,7 @@ end PaperB.OracleContract
 
 namespace PaperB.OracleSealedIndexLayout
 
-/-- Uniform fixed slack `wordSlack = 10` (`2^10 = 1024`) covering peak build
-workspace, all retained words (`≤ 128 * n`), and all dense timestamps (`< 2 * n`). -/
-def oracleWordSlack : Nat := 10
-
 abbrev hdrTotalWords : Nat := 15
-
-/-- Uniform fixed query scratch workspace (`workCap = 32`), zero-initialized
-before each query without copying the sealed index. -/
-abbrev queryWorkCap : Nat := 32
-
-theorem oracle_slack_linear_fits (n m factor cells : Nat)
-    (hFactor : factor ≤ 1024) (hCells : cells ≤ factor * (n + m + 1)) :
-    cells < 2 ^ OracleContract.wordBits oracleWordSlack n m :=
-  OracleContract.linear_payload_fits oracleWordSlack n m factor cells
-    (Nat.le_trans hFactor (by decide : 1024 ≤ 2 ^ oracleWordSlack)) hCells
 
 end PaperB.OracleSealedIndexLayout
 
@@ -464,12 +374,7 @@ end PaperB.RamDagReach
 namespace PaperB.SealedBuild
 
 open PaperB.Machine (Word)
-open PaperB.RamProgram (Layout Input State Program Result run)
-
-structure SealLayout {bits : Nat} (L : Layout bits) where
-  registerFits : L.registerCount ≤ 2 ^ bits
-  k : Nat
-  k_le_workCap : k ≤ L.workCap
+open PaperB.RamProgram (Layout State)
 
 variable {bits : Nat} {L : Layout bits}
 
@@ -480,13 +385,6 @@ def initialState (L : Layout bits) : State L :=
     pc := 0
     regs_size := by simp
     data_size := by simp }
-
-/-- Copy exactly the chosen prefix. Its adequacy is a separate obligation. -/
-def copyPrefix (cfg : SealLayout L) (s : State L) : Array (Word bits) :=
-  Array.ofFn fun i : Fin cfg.k =>
-    s.data[i.val]'(by
-      rw [s.data_size]
-      exact Nat.lt_of_lt_of_le i.isLt cfg.k_le_workCap)
 
 end PaperB.SealedBuild
 
@@ -599,46 +497,9 @@ def report (p : Phase bits R) (s : RamProgram.State p.layout)
     operations := r.executed + nr + nw
     words := RamProgram.storageWords p.input s }
 
-/-- Report successful halts only. Charge the executed instructions (including
-halt) and one operation per initialized word. Reading the answer is free. -/
-def observe (p : Phase bits R) (q : Params bits) (fuel : Nat) :
-    Option Observation :=
-  let s := p.initialState q
-  (RamProgram.run p.code p.input fuel s).map (p.report s)
-
 end Phase
 
 end PaperB.SealedQueryR
-
-namespace PaperB.RamSealedOracleObservation
-
-open PaperB.Machine (Word)
-open PaperB.OracleContract
-open PaperB.OracleSealedIndexLayout
-open PaperB.RamProgram
-
-def observeSealedState {bits : Nat} {L : Layout bits} (code : Program L)
-    (input : Input L) (fuel : Nat) (hRegs : L.registerCount ≤ 2 ^ bits) :
-    Option (BuildObservation bits) :=
-  match run code input fuel (SealedBuild.initialState L) with
-  | none => none
-  | some res =>
-    let k := ((res.finalState.data[hdrTotalWords]?).map Fin.val).getD 0
-    if hk : k ≤ L.workCap then
-      let cfg : SealedBuild.SealLayout L := ⟨hRegs, k, hk⟩
-      let retained := SealedBuild.copyPrefix cfg res.finalState
-      some ⟨retained, res.executed + L.registerCount + L.workCap + retained.size,
-        input.words.size + L.registerCount + L.workCap + retained.size, retained.size⟩
-    else none
-
-/-- Observe one successful execution and retain exactly the prefix named in
-the halted state's header. -/
-abbrev executeSealedState {bits : Nat} {L : Layout bits} (code : Program L)
-    (input : Input L) (fuel : Nat) (hRegs : L.registerCount ≤ 2 ^ bits) :
-    Option (BuildObservation bits) :=
-  observeSealedState code input fuel hRegs
-
-end PaperB.RamSealedOracleObservation
 
 namespace PaperB.Digraph
 
@@ -718,11 +579,6 @@ Satisfies `1130 + uniformOwnerLookup.stepBound ≤ masterQueryFuelV14` (`779950 
 def masterQueryFuelV14 : Nat :=
   1048576
 
-theorem wordBits_theta_v14 (n m : Nat) :
-    L (n + m) ≤ wordBits oracleWordSlackV14 n m ∧
-      wordBits oracleWordSlackV14 n m ≤ 21 * L (n + m) := by
-  simpa [oracleWordSlackV14] using wordBits_bounds oracleWordSlackV14 n m
-
 theorem oracle_v14_slack_linear_fits (n m factor cells : Nat)
     (hFactor : factor ≤ 1048576) (hCells : cells ≤ factor * (n + m + 1)) :
     cells < 2 ^ wordBits oracleWordSlackV14 n m :=
@@ -792,7 +648,9 @@ end PaperB.RamProgram.PackedROM
 namespace PaperB.RamV14ROMBanks
 
 open Machine (Word)
+open RamProgram
 open RamProgram.PackedROM
+open RamDagReach (layout16)
 
 structure Banks (bits : Nat) where
   opcode : Array (Word bits)
@@ -810,12 +668,6 @@ structure BuilderBanks (bits : Nat) where
 
 def BuilderBanks.wordCount {bits : Nat} (B : BuilderBanks bits) : Nat :=
   B.body.wordCount + B.tag.size
-
-end PaperB.RamV14ROMBanks
-
-namespace PaperB.RamV14ROMBanks
-
-open RamProgram.PackedROM
 
 structure Costed (α : Type) where
   value : Option α
@@ -844,14 +696,6 @@ def BuilderBanks.fetchCosted {bits : Nat} (B : BuilderBanks bits) (pc : Nat) : C
   (B.body.fetchCosted pc).bind fun body =>
     (Costed.read B.tag pc).bind fun tag => Costed.pure ⟨body, tag⟩
 
-end PaperB.RamV14ROMBanks
-
-namespace PaperB.RamV14ROMBanks
-
-open Machine (Word)
-open RamProgram
-open RamProgram.PackedROM
-
 def registerField {bits : Nat} (wide : 16 ≤ 2 ^ bits) (word : Word bits) : Fin 16 :=
   let masked := WordOps.band word ⟨15, Nat.lt_of_lt_of_le (by decide) wide⟩
   ⟨masked.val, Nat.and_lt_two_pow _ (by decide : 15 < 2 ^ 4)⟩
@@ -879,14 +723,6 @@ def decodeCosted {bits : Nat} (wide : 16 ≤ 2 ^ bits) (row : Row bits) : Costed
     select (row.opcode.val == 11) (fun _ => Costed.pure (.shr1 a b)) (fun _ =>
     ⟨none, 0⟩))))))))))))
   { decoded with work := decoded.work + 3 }
-
-end PaperB.RamV14ROMBanks
-
-namespace PaperB.RamV14ROMBanks
-
-open Machine (Word)
-open RamProgram
-open RamProgram.PackedROM
 
 def Costed.addWork {α : Type} (p : Costed α) (extra : Nat) : Costed α :=
   { p with work := p.work + extra }
@@ -933,15 +769,6 @@ def executeCosted {bits : Nat} {L : Layout bits} (size : Nat) (input : Input L)
     ⟨some (.halted s), 1⟩
     (fun dst src => (put size s dst (shr1Word (readReg s src))).addWork 2)
 
-end PaperB.RamV14ROMBanks
-
-namespace PaperB.RamV14ROMBanks
-
-open Machine (Word)
-open RamProgram
-open RamProgram.PackedROM
-open RamDagReach (layout16)
-
 def parameterBank {bits : Nat} (p : Parameters bits) : Array (Word bits) :=
   #[p.filteredArena, p.treePointer, p.ownerCapacity]
 
@@ -967,12 +794,6 @@ def builderStepCosted {small bits inputCap workCap : Nat} {hi : inputCap ≤ 2 ^
   (B.fetchCosted s.pc).bind fun entry =>
     (resolveCosted width params entry).bind fun row =>
       (decodeCosted wide row).bind (executeCosted B.body.opcode.size input s)
-
-end PaperB.RamV14ROMBanks
-
-namespace PaperB.RamV14ROMBanks
-
-open RamProgram
 
 structure MeteredResult {bits : Nat} (L : Layout bits) where
   result : Result L
