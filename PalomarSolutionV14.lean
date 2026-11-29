@@ -1,26 +1,21 @@
 module
 
-public import PaperB.RamOwnerFamilyLoop
+public import V14ResidentOracleProof
 
 @[expose] public section
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 set_option autoImplicit false
 set_option warningAsError true
 
 namespace PaperB.Palomar
 
-open OracleContractV14 StaticLookup
+open OracleContractV14 RamV14ResidentOracle
 
-/-- Paper B v1.4, Theorem 1.1, with the checked programs as witnesses. -/
+/-- Paper B v1.4, Theorem 1.1, with fixed resident word-RAM instruction banks. -/
 theorem twoFailureOracleV14 :
-    ∃ (build : BuildCodeV14) (query : QueryCodeV14),
-      OracleContractV14 (fixedInterfaceV14 build query) :=
-  ⟨RamV14GlobalBuild.v14BuildCode RamOwnerUniformVM.uniformOwnerLookup
-      RamOwnerFamilyLoop.ownerLoopContractUniform,
-    RamV14QueryDispatch.v14QueryCode RamOwnerUniformVM.uniformOwnerLookup,
-    RamOwnerFamilyLoop.theorem11⟩
+    ∃ P : ProgramImage, P.addressable ∧ OracleContractV14 P.interface :=
+  exists_resident_oracle
 
 end PaperB.Palomar
+
+#print axioms PaperB.Palomar.twoFailureOracleV14

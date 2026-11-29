@@ -1,9 +1,9 @@
 # Reachability After Two Vertex Failures in DAGs and Reducible Flowgraphs
 
-This Lean 4 package formalizes Theorem 1.1 of Paper B v1.4. One pair of
-deterministic word-RAM program families builds an index in
+This Lean 4 package formalizes Theorem 1.1 of Paper B v1.4. Fixed resident word-RAM instruction banks build an index in
 `O((n+m) log(n+2))` operations using `O(n+m)` peak words and retains
-`O(n)` words. The query program uses only the retained index and answers
+`O(n)` words. Preparation, code storage and serialization are charged.
+The query reads the retained index and answers
 any original target after at most two vertex failures in `O(1)` operations.
 [Paper B v1.4](https://doi.org/10.5281/zenodo.24500102)
 

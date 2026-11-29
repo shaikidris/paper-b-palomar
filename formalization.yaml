@@ -29,8 +29,8 @@ sources:
     orcid: 0009-0009-9699-9712
   relationship: formalizes
 status:
-  scope: The selected result covers the single-target oracle, with explicit bytecode
-    witnesses, word-operation counts and memory bounds. The selected declaration covers Theorem 1.1.
+  scope: The selected result covers the single-target oracle, with fixed resident instruction
+    banks, metered word-operation counts and memory bounds. The selected declaration covers Theorem 1.1.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -53,7 +53,7 @@ fidelity:
     machine model.
 review:
   status: self-assessed
-  notes: The selected theorem uses the checked v1.4 builder and query programs.
+  notes: The selected theorem uses fixed resident v1.4 builder and query banks and a metered interpreter.
 alignment:
   namespace: PaperB
   statements:
@@ -61,5 +61,6 @@ alignment:
     lean: PaperB.Palomar.twoFailureOracleV14
     module: PalomarSolutionV14
     status: proved
-    note: The explicit builders and queries realize the resource contract from packed
-      adjacency lists through the sealed index.
+    note: Fixed instruction banks realize the resource contract from packed adjacency
+      lists through the sealed index. The construction charge includes preparation,
+      sealing and resident code storage in the applicable space bounds.

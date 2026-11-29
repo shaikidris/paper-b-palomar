@@ -1,0 +1,30 @@
+name: Palomar rehearsal
+
+on:
+  push:
+    branches: [v1.4-release1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revision:
+    runs-on: ubuntu-24.04
+    outputs:
+      request_id: ${{ steps.id.outputs.request_id }}
+    steps:
+      - id: id
+        shell: bash
+        run: echo "request_id=${GITHUB_SHA:0:12}" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: revision
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: ${{ needs.revision.outputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

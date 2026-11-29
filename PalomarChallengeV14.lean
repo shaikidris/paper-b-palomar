@@ -754,68 +754,409 @@ theorem masterV14_h32 (n m : Nat) :
     32 ≤ 2 ^ wordBits oracleWordSlackV14 n m :=
   Nat.le_trans (by decide : 32 ≤ 64) (masterV14_h64 n m)
 
-/-- Uniform parameterized 16-register Word-RAM builder program for v1.4. -/
-def BuildCodeV14 : Type :=
-  ∀ n m : Nat,
-    Program (layout16 (wordBits oracleWordSlackV14 n m) (rawDagInputCap n m)
-      (masterWorkCapV14 n m) (rawDagInputCap_fits_v14 n m) (masterWorkCapV14_fits n m))
+end PaperB.OracleContractV14
 
-/-- Uniform parameterized 16-register Word-RAM `O(1)` query program for v1.4. -/
-def QueryCodeV14 : Type :=
-  ∀ (bits cap : Nat), cap ≤ 2 ^ bits → queryWorkCapV14 ≤ 2 ^ bits →
-    2 < 2 ^ bits → Array (Instr bits 16)
+set_option backward.proofsInPublic true
+set_option warningAsError false
 
-/-- Execute a v1.4 bytecode builder on `(g, r)`, reading the retained length from
-`data[hdrTotalWords]` (`15`) and charging full initialization + execution + retained copy. -/
-def executeBuilderV14 (build : BuildCodeV14) (g : Digraph) (r : Fin g.vertexCount) :
-    Option (BuildObservation (wordBits oracleWordSlackV14 g.vertexCount g.arcCount)) :=
-  let n := g.vertexCount
-  let m := g.arcCount
-  let bits := wordBits oracleWordSlackV14 n m
-  let L16 := layout16 bits (rawDagInputCap n m) (masterWorkCapV14 n m)
-    (rawDagInputCap_fits_v14 n m) (masterWorkCapV14_fits n m)
-  let input := rawInputOfDigraph g r (rawDagInputCap_fits_v14 n m) (masterWorkCapV14_fits n m)
-  RamSealedOracleObservation.executeSealedState (build n m) input (masterBuildFuelV14 n m)
-    (show L16.registerCount ≤ 2 ^ bits from Nat.le_trans (by decide : 16 ≤ 32) (masterV14_h32 n m))
+namespace PaperB.RamProgram.PackedROM
 
-/-- Execute a v1.4 bytecode query with fixed `queryWorkCapV14 = 64` scratch and fixed
-constant fuel `masterQueryFuelV14`. -/
-def executeQueryV14 (query : QueryCodeV14) (I : WordIndex) (F : FailureSet I.vertices)
-    (t : Fin I.vertices) : Option QueryObservation :=
-  if h : I.words.size ≤ 2 ^ I.bits ∧ queryWorkCapV14 ≤ 2 ^ I.bits ∧
-      2 < 2 ^ I.bits ∧ I.vertices ≤ 2 ^ I.bits then
-    let phase : SealedQueryR.Phase I.bits 16 :=
-      { index := I.words
-        workCap := queryWorkCapV14
-        hR := by decide
-        hI := h.1
-        hWork := h.2.1
-        code := query I.bits I.words.size h.1 h.2.1 h.2.2.1 }
-    (phase.observe (SealedQuery.Params.encode h.2.2.2 h.2.2.1 F t)
-      masterQueryFuelV14).map fun o => ⟨o.answer, o.operations⟩
+open Machine (Word)
+
+structure Row (bits : Nat) where
+  opcode : Word bits
+  a : Word bits
+  b : Word bits
+  c : Word bits
+  d : Word bits
+
+def widenCell {small big : Nat} (width : small ≤ big)
+    (x : Word small) : Word big :=
+  ⟨x.val, Nat.lt_of_lt_of_le x.isLt (Nat.pow_le_pow_right (by decide) width)⟩
+
+def Row.widen {small big : Nat} (width : small ≤ big) (x : Row small) : Row big :=
+  ⟨widenCell width x.opcode, widenCell width x.a, widenCell width x.b,
+   widenCell width x.c, widenCell width x.d⟩
+
+structure Parameters (bits : Nat) where
+  filteredArena : Word bits
+  treePointer : Word bits
+  ownerCapacity : Word bits
+
+structure TemplateRow (bits : Nat) where
+  fixed : Row bits
+  parameter : Fin 4
+
+end PaperB.RamProgram.PackedROM
+
+namespace PaperB.RamV14ROMBanks
+
+open Machine (Word)
+open RamProgram.PackedROM
+
+structure Banks (bits : Nat) where
+  opcode : Array (Word bits)
+  a : Array (Word bits)
+  b : Array (Word bits)
+  c : Array (Word bits)
+  d : Array (Word bits)
+
+def Banks.wordCount {bits : Nat} (B : Banks bits) : Nat :=
+  B.opcode.size + B.a.size + B.b.size + B.c.size + B.d.size
+
+structure BuilderBanks (bits : Nat) where
+  body : Banks bits
+  tag : Array (Fin 4)
+
+def BuilderBanks.wordCount {bits : Nat} (B : BuilderBanks bits) : Nat :=
+  B.body.wordCount + B.tag.size
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14ROMBanks
+
+open RamProgram.PackedROM
+
+structure Costed (α : Type) where
+  value : Option α
+  work : Nat
+
+def Costed.pure {α : Type} (value : α) : Costed α := ⟨some value, 0⟩
+
+def Costed.bind {α β : Type} (a : Costed α) (next : α → Costed β) : Costed β :=
+  match a.value with
+  | none => ⟨none, a.work⟩
+  | some value =>
+    let b := next value
+    ⟨b.value, a.work + b.work⟩
+
+def Costed.read {α : Type} (bank : Array α) (pc : Nat) : Costed α := ⟨bank[pc]?, 1⟩
+
+def Banks.fetchCosted {bits : Nat} (B : Banks bits) (pc : Nat) : Costed (Row bits) :=
+  (Costed.read B.opcode pc).bind fun opcode =>
+  (Costed.read B.a pc).bind fun a =>
+  (Costed.read B.b pc).bind fun b =>
+  (Costed.read B.c pc).bind fun c =>
+  (Costed.read B.d pc).bind fun d =>
+    Costed.pure ⟨opcode, a, b, c, d⟩
+
+def BuilderBanks.fetchCosted {bits : Nat} (B : BuilderBanks bits) (pc : Nat) : Costed (TemplateRow bits) :=
+  (B.body.fetchCosted pc).bind fun body =>
+    (Costed.read B.tag pc).bind fun tag => Costed.pure ⟨body, tag⟩
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14ROMBanks
+
+open Machine (Word)
+open RamProgram
+open RamProgram.PackedROM
+
+def registerField {bits : Nat} (wide : 16 ≤ 2 ^ bits) (word : Word bits) : Fin 16 :=
+  let masked := WordOps.band word ⟨15, Nat.lt_of_lt_of_le (by decide) wide⟩
+  ⟨masked.val, Nat.and_lt_two_pow _ (by decide : 15 < 2 ^ 4)⟩
+
+def select {α : Type} (test : Bool) (yes no : Unit → Costed α) : Costed α :=
+  let selected := if test then yes () else no ()
+  { selected with work := selected.work + 2 }
+
+def decodeCosted {bits : Nat} (wide : 16 ≤ 2 ^ bits) (row : Row bits) : Costed (Instr bits 16) :=
+  let a := registerField wide row.a
+  let b := registerField wide row.b
+  let c := registerField wide row.c
+  let decoded :=
+    select (row.opcode.val == 0) (fun _ => Costed.pure (.imm a row.b)) (fun _ =>
+    select (row.opcode.val == 1) (fun _ => Costed.pure (.mov a b)) (fun _ =>
+    select (row.opcode.val == 2) (fun _ => Costed.pure (.add a b c)) (fun _ =>
+    select (row.opcode.val == 3) (fun _ => Costed.pure (.sub a b c)) (fun _ =>
+    select (row.opcode.val == 4) (fun _ => Costed.pure (.band a b c)) (fun _ =>
+    select (row.opcode.val == 5) (fun _ => Costed.pure (.loadInput a b)) (fun _ =>
+    select (row.opcode.val == 6) (fun _ => Costed.pure (.loadData a b)) (fun _ =>
+    select (row.opcode.val == 7) (fun _ => Costed.pure (.storeData a b)) (fun _ =>
+    select (row.opcode.val == 8) (fun _ => Costed.pure (.branchLt a b row.c.val row.d.val)) (fun _ =>
+    select (row.opcode.val == 9) (fun _ => Costed.pure (.goto row.a.val)) (fun _ =>
+    select (row.opcode.val == 10) (fun _ => Costed.pure (.halt)) (fun _ =>
+    select (row.opcode.val == 11) (fun _ => Costed.pure (.shr1 a b)) (fun _ =>
+    ⟨none, 0⟩))))))))))))
+  { decoded with work := decoded.work + 3 }
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14ROMBanks
+
+open Machine (Word)
+open RamProgram
+open RamProgram.PackedROM
+
+def Costed.addWork {α : Type} (p : Costed α) (extra : Nat) : Costed α :=
+  { p with work := p.work + extra }
+
+def writePC {bits : Nat} {L : Layout bits} (size : Nat) (s : State L) (pc : Nat) :
+    Costed (Transition L) :=
+  ⟨if pc < size then some (.next { s with pc := pc }) else none, 3⟩
+
+def put {bits : Nat} {L : Layout bits} (size : Nat) (s : State L)
+    (dst : Fin L.registerCount) (value : Word bits) : Costed (Transition L) :=
+  (writePC size (writeReg s dst value) (s.pc + 1)).addWork 2
+
+def load {bits : Nat} {L : Layout bits} (size : Nat) (s : State L)
+    (bank : Array (Word bits)) (dst addr : Fin L.registerCount) : Costed (Transition L) :=
+  ((Costed.read bank (readReg s addr).val).bind (put size s dst)).addWork 1
+
+theorem storedSize {bits : Nat} {L : Layout bits} (s : State L)
+    (i : Nat) (value : Word bits) (h : i < s.data.size) :
+    (s.data.set i value h).size = L.workCap :=
+  Eq.trans (Array.size_set h) s.data_size
+
+def executeCosted {bits : Nat} {L : Layout bits} (size : Nat) (input : Input L)
+    (s : State L) (op : Instr bits L.registerCount) : Costed (Transition L) :=
+  Instr.casesOn (motive := fun _ => Costed (Transition L)) op
+    (fun dst value => put size s dst value)
+    (fun dst src => (put size s dst (readReg s src)).addWork 1)
+    (fun dst x y => (put size s dst (WordOps.add (readReg s x) (readReg s y))).addWork 3)
+    (fun dst x y => (put size s dst (WordOps.sub (readReg s x) (readReg s y))).addWork 3)
+    (fun dst x y => (put size s dst (WordOps.band (readReg s x) (readReg s y))).addWork 3)
+    (load size s input.words)
+    (load size s s.data)
+    (fun addr src =>
+      let i := (readReg s addr).val
+      if h : i < s.data.size then
+        let value := readReg s src
+        let next : State L := { s with
+          data := s.data.set i value h
+          data_size := storedSize s i value h }
+        (writePC size next (s.pc + 1)).addWork 4
+      else ⟨none, 3⟩)
+    (fun x y yes no =>
+      (writePC size s (if WordOps.ltb (readReg s x) (readReg s y) then yes else no)).addWork 4)
+    (writePC size s)
+    ⟨some (.halted s), 1⟩
+    (fun dst src => (put size s dst (shr1Word (readReg s src))).addWork 2)
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14ROMBanks
+
+open Machine (Word)
+open RamProgram
+open RamProgram.PackedROM
+open RamDagReach (layout16)
+
+def parameterBank {bits : Nat} (p : Parameters bits) : Array (Word bits) :=
+  #[p.filteredArena, p.treePointer, p.ownerCapacity]
+
+def resolveCosted {small bits : Nat} (width : small ≤ bits) (parameters : Array (Word bits))
+    (entry : TemplateRow small) : Costed (Row bits) :=
+  let base := entry.fixed.widen width
+  if entry.parameter.val = 0 then ⟨some base, 2⟩
+  else ((Costed.read parameters (entry.parameter.val - 1)).bind
+    (fun arg => ⟨some { base with b := arg }, 1⟩)).addWork 3
+
+def queryStepCosted {small bits inputCap workCap : Nat} {hi : inputCap ≤ 2 ^ bits}
+    {hw : workCap ≤ 2 ^ bits} (wide : 16 ≤ 2 ^ bits) (B : Banks small) (width : small ≤ bits)
+    (input : Input (layout16 bits inputCap workCap hi hw))
+    (s : State (layout16 bits inputCap workCap hi hw)) : Costed (Transition (layout16 bits inputCap workCap hi hw)) :=
+  (B.fetchCosted s.pc).bind fun row =>
+    (decodeCosted wide (row.widen width)).bind (executeCosted B.opcode.size input s)
+
+def builderStepCosted {small bits inputCap workCap : Nat} {hi : inputCap ≤ 2 ^ bits}
+    {hw : workCap ≤ 2 ^ bits} (wide : 16 ≤ 2 ^ bits) (B : BuilderBanks small)
+    (width : small ≤ bits) (params : Array (Word bits))
+    (input : Input (layout16 bits inputCap workCap hi hw))
+    (s : State (layout16 bits inputCap workCap hi hw)) : Costed (Transition (layout16 bits inputCap workCap hi hw)) :=
+  (B.fetchCosted s.pc).bind fun entry =>
+    (resolveCosted width params entry).bind fun row =>
+      (decodeCosted wide row).bind (executeCosted B.body.opcode.size input s)
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14ROMBanks
+
+open RamProgram
+
+structure MeteredResult {bits : Nat} (L : Layout bits) where
+  result : Result L
+  operations : Nat
+
+def runMetered {bits : Nat} {L : Layout bits} (next : State L → Costed (Transition L)) (control : Nat) :
+    Nat → Nat → Nat → State L → Option (MeteredResult L)
+  | 0, _, _, _ => none
+  | k + 1, count, spent, s =>
+    let event := next s
+    let done := spent + event.work + control
+    Option.casesOn event.value none fun transition =>
+      Transition.casesOn transition
+        (fun t => runMetered next control k (count + 1) done t)
+        (fun t => some ⟨⟨t, count + 1⟩, done⟩)
+
+end PaperB.RamV14ROMBanks
+
+namespace PaperB.RamV14MeteredSeal
+
+open Machine (Word)
+open RamProgram
+open OracleContract (BuildObservation)
+open OracleSealedIndexLayout (hdrTotalWords)
+
+structure CopyResult (bits : Nat) where
+  words : Array (Word bits)
+  work : Nat
+
+def copyFill {bits : Nat} (source : Array (Word bits)) :
+    Nat → Nat → Array (Word bits) → Nat → CopyResult bits
+  | 0, _, out, work => ⟨out, work + 2⟩
+  | n + 1, i, out, work =>
+    Option.casesOn source[i]? ⟨out, work + 3⟩ fun cell =>
+      copyFill source n (i + 1) (out.setIfInBounds i cell) (work + 7)
+
+theorem positiveWordCapacity (bits : Nat) : 0 < 2 ^ bits := Nat.pow_pos (Nat.succ_pos 1)
+
+def sealCopy {bits : Nat} (source : Array (Word bits)) (k : Nat) : CopyResult bits :=
+  copyFill source k 0 (Array.replicate k ⟨0, positiveWordCapacity bits⟩) (k + 1)
+
+def reportMetered {bits : Nat} {L : Layout bits} (input : Input L)
+    (_hRegs : L.registerCount ≤ 2 ^ bits) (out : Result L)
+    (execution preparation romWords : Nat) : Option (BuildObservation bits) :=
+  let k := ((out.finalState.data[hdrTotalWords]?).map Fin.val).getD 0
+  if _h : k ≤ L.workCap then
+    let retained := sealCopy out.finalState.data k
+    some ⟨retained.words, preparation + execution + L.registerCount + L.workCap + retained.work + 12,
+      input.words.size + L.registerCount + L.workCap + retained.words.size + romWords + 64,
+      retained.words.size + romWords⟩
   else none
 
-/-- The fixed Word-RAM bytecode interface for Paper B v1.4 Theorem 1.1. -/
-def fixedInterfaceV14 (build : BuildCodeV14) (query : QueryCodeV14) :
-    CandidateInterface oracleWordSlackV14 where
+end PaperB.RamV14MeteredSeal
+
+namespace PaperB.RamV14UniformBuild
+
+open OracleContract
+open OracleContractV14
+
+theorem width_fits (n m : Nat) : 21 ≤ wordBits oracleWordSlackV14 n m :=
+  Nat.add_le_add_right (one_le_L (n + m)) 20
+
+end PaperB.RamV14UniformBuild
+
+namespace PaperB.RamV14MeteredBuild
+
+open RamProgram
+open RamProgram.PackedROM
+open RamV14ROMBanks
+open RamDagReach (layout16)
+open OracleContract (BuildObservation)
+open RamV14MeteredSeal (reportMetered)
+
+def meterPrepareWith {bits inputCap workCap : Nat} {hi : inputCap ≤ 2 ^ bits}
+    {hw : workCap ≤ 2 ^ bits} (width : 21 ≤ bits) (wide : 16 ≤ 2 ^ bits)
+    (prep : Banks 21) (input : Input (layout16 bits inputCap workCap hi hw)) : Option (Parameters bits × Nat) :=
+  let zeroInput : Input (layout16 bits inputCap 0 hi (Nat.zero_le _)) := ⟨input.words, input.size_eq⟩
+  (runMetered (queryStepCosted wide prep width zeroInput)
+      12 44 0 0 (SealedBuild.initialState _)).map fun m =>
+    let t := m.result.finalState
+    (⟨readReg t (4 : Fin 16), readReg t (5 : Fin 16), readReg t (6 : Fin 16)⟩, m.operations + 32)
+
+def observeInputWith {small bits inputCap workCap : Nat} {hi : inputCap ≤ 2 ^ bits}
+    {hw : workCap ≤ 2 ^ bits} (prep : Banks 21) (body : BuilderBanks small)
+    (width : 21 ≤ bits) (romWidth : small ≤ bits)
+    (romSpace fuel : Nat) (wide : 16 ≤ 2 ^ bits)
+    (input : Input (layout16 bits inputCap workCap hi hw)) : Option (BuildObservation bits) :=
+  (meterPrepareWith width wide prep input).bind fun (p, prep) =>
+    (runMetered (builderStepCosted wide body romWidth (parameterBank p) input)
+      12 fuel 0 0 (SealedBuild.initialState _)).bind fun result =>
+        reportMetered input wide result.result result.operations prep romSpace
+
+end PaperB.RamV14MeteredBuild
+
+namespace PaperB.RamV14MeteredQuery
+
+open RamProgram
+open RamProgram.PackedROM
+open RamV14ROMBanks
+open OracleContract
+open OracleContractV14
+
+def observeWith (rom : Banks 21) (I : WordIndex) (width : 21 ≤ I.bits)
+    (F : FailureSet I.vertices) (t : Fin I.vertices) : Option QueryObservation :=
+  if h : I.words.size ≤ 2 ^ I.bits ∧ queryWorkCapV14 ≤ 2 ^ I.bits ∧
+      2 < 2 ^ I.bits ∧ I.vertices ≤ 2 ^ I.bits then
+    let wide : 16 ≤ 2 ^ I.bits := Nat.le_trans (by decide : 16 ≤ 2 ^ 21)
+      (Nat.pow_le_pow_right (by decide) width)
+    let p : SealedQueryR.Phase I.bits 16 :=
+      {index := I.words, workCap := queryWorkCapV14, hR := by decide, hI := h.1,
+       hWork := h.2.1, code := #[]}
+    let s := p.initialState (SealedQuery.Params.encode h.2.2.2 h.2.2.1 F t)
+    (runMetered (queryStepCosted wide rom width p.input) 12 masterQueryFuelV14 0 0 s).map
+      fun out => ⟨(p.report s out.result).answer, out.operations + 16 + queryWorkCapV14 + 12⟩
+  else none
+
+end PaperB.RamV14MeteredQuery
+
+namespace PaperB.RamV14ResidentOracle
+
+open OracleContract
+open OracleContractV14
+open RamProgram
+open RamProgram.PackedROM
+open RamV14ROMBanks
+open RamDagReach (layout16 rawDagInputCap rawInputOfDigraph)
+
+structure ProgramImage where
+  preparation : Banks 21
+  construction : BuilderBanks 21
+  query : Banks 21
+
+def BanksFit (B : Banks 21) : Prop :=
+  B.opcode.size < 2 ^ 21 ∧ B.a.size < 2 ^ 21 ∧ B.b.size < 2 ^ 21 ∧
+    B.c.size < 2 ^ 21 ∧ B.d.size < 2 ^ 21
+
+def ProgramImage.addressable (P : ProgramImage) : Prop :=
+  BanksFit P.preparation ∧ BanksFit P.construction.body ∧
+    P.construction.tag.size < 2 ^ 21 ∧ BanksFit P.query
+
+def ProgramImage.wordCount (P : ProgramImage) : Nat :=
+  P.preparation.wordCount + (P.construction.wordCount + 3) + P.query.wordCount
+
+def ProgramImage.buildRaw (P : ProgramImage) (n m : Nat)
+    (input : Input (layout16 (wordBits oracleWordSlackV14 n m)
+      (rawDagInputCap n m) (masterWorkCapV14 n m)
+      (rawDagInputCap_fits_v14 n m) (masterWorkCapV14_fits n m))) :
+    Option (BuildObservation (wordBits oracleWordSlackV14 n m)) :=
+  let width := RamV14UniformBuild.width_fits n m
+  RamV14MeteredBuild.observeInputWith P.preparation P.construction width width P.wordCount
+    (masterBuildFuelV14 n m) (Nat.le_trans (by decide : 16 ≤ 32) (masterV14_h32 n m)) input
+
+def ProgramImage.build (P : ProgramImage) (g : Digraph) (r : Fin g.vertexCount) :
+    Option (BuildObservation (wordBits oracleWordSlackV14 g.vertexCount g.arcCount)) :=
+  P.buildRaw g.vertexCount g.arcCount
+    (rawInputOfDigraph g r (rawDagInputCap_fits_v14 g.vertexCount g.arcCount)
+      (masterWorkCapV14_fits g.vertexCount g.arcCount))
+
+def ProgramImage.runQuery (P : ProgramImage) (I : WordIndex)
+    (F : FailureSet I.vertices) (t : Fin I.vertices) : Option QueryObservation :=
+  if h : 21 ≤ I.bits then RamV14MeteredQuery.observeWith P.query I h F t else none
+
+def ProgramImage.interface (P : ProgramImage) : CandidateInterface oracleWordSlackV14 where
   BuildProgram := Unit
   QueryProgram := Unit
-  observeBuild := fun () g r => executeBuilderV14 build g r
-  observeQuery := fun () I F t => executeQueryV14 query I F t
+  observeBuild := fun () g r => P.build g r
+  observeQuery := fun () I F t => P.runQuery I F t
 
-end PaperB.OracleContractV14
+end PaperB.RamV14ResidentOracle
 
 
 namespace PaperB.Palomar
 
-open OracleContractV14
+open OracleContractV14 RamV14ResidentOracle
 
-/-- Paper B v1.4, Theorem 1.1. One deterministic pair of word-RAM
-program families answers every target and set of at most two failed
-vertices on reducible flowgraphs, including DAGs. -/
+/-- Paper B v1.4, Theorem 1.1. Fixed resident word-RAM instruction banks
+construct a linear-word index for reachability from a fixed source in
+a reducible flowgraph, including a DAG. On an input with \(n\) vertices
+and \(m\) listed arcs, the construction including preparation and
+serialization takes \(O((n+m)\log(n+2))\) operations and \(O(n+m)\)
+peak words. A query gives a target and at most two failed vertices,
+and takes \(O(1)\) operations. -/
 theorem twoFailureOracleV14 :
-    ∃ (build : BuildCodeV14) (query : QueryCodeV14),
-      OracleContractV14 (fixedInterfaceV14 build query) := by
+    ∃ P : ProgramImage, P.addressable ∧ OracleContractV14 P.interface := by
   sorry
 
 end PaperB.Palomar

@@ -902,5 +902,185 @@ needs = ["V14SingleOwner"]
 name = "PalomarChallengeV14"
 
 [[lean_lib]]
-name = "PalomarSolutionV14"
+name = "V14ResidentStage01"
+roots = ["V14PackedROM"]
 needs = ["V14OwnerFamily"]
+
+[[lean_lib]]
+name = "V14ResidentStage02"
+roots = ["V14ROMBanks"]
+needs = ["V14ResidentStage01"]
+
+[[lean_lib]]
+name = "V14ResidentStage03"
+roots = ["V14MeteredFetch"]
+needs = ["V14ResidentStage02"]
+
+[[lean_lib]]
+name = "V14ResidentStage04"
+roots = ["V14MeteredDecode"]
+needs = ["V14ResidentStage03"]
+
+[[lean_lib]]
+name = "V14ResidentStage05"
+roots = ["V14MeteredCore"]
+needs = ["V14ResidentStage04"]
+
+[[lean_lib]]
+name = "V14ResidentStage06"
+roots = ["V14MeteredStep"]
+needs = ["V14ResidentStage05"]
+
+[[lean_lib]]
+name = "V14ResidentStage07"
+roots = ["V14MeteredRun"]
+needs = ["V14ResidentStage06"]
+
+[[lean_lib]]
+name = "V14ResidentStage08"
+roots = ["V14ReadHeader"]
+needs = ["V14ResidentStage07"]
+
+[[lean_lib]]
+name = "V14ResidentStage09"
+roots = ["V14AddressSetup"]
+needs = ["V14ResidentStage08"]
+
+[[lean_lib]]
+name = "V14ResidentStage10"
+roots = ["V14WidthTransport"]
+needs = ["V14ResidentStage09"]
+
+[[lean_lib]]
+name = "V14ResidentStage11"
+roots = ["V14PackedPreparation"]
+needs = ["V14ResidentStage10"]
+
+[[lean_lib]]
+name = "V14ResidentStage12"
+roots = ["V14CSRInput"]
+needs = ["V14ResidentStage11"]
+
+[[lean_lib]]
+name = "V14ResidentStage13"
+roots = ["V14UniformBuild"]
+needs = ["V14ResidentStage12"]
+
+[[lean_lib]]
+name = "V14ResidentStage14"
+roots = ["V14MeteredSeal"]
+needs = ["V14ResidentStage13"]
+
+[[lean_lib]]
+name = "V14ResidentStage15"
+roots = ["V14MeteredBuild"]
+needs = ["V14ResidentStage14"]
+
+[[lean_lib]]
+name = "V14ResidentStage16"
+roots = ["V14PackedQuery"]
+needs = ["V14ResidentStage15"]
+
+[[lean_lib]]
+name = "V14ResidentStage17"
+roots = ["V14MeteredQuery"]
+needs = ["V14ResidentStage16"]
+
+[[lean_lib]]
+name = "V14ResidentStage18"
+roots = ["V14ResidentOracle"]
+needs = ["V14ResidentStage17"]
+
+[[lean_lib]]
+name = "V14ResidentStage19"
+roots = ["V14ProgramTags"]
+needs = ["V14ResidentStage18"]
+
+[[lean_lib]]
+name = "V14ResidentStage20"
+roots = ["V14OwnerOffsets"]
+needs = ["V14ResidentStage19"]
+
+[[lean_lib]]
+name = "V14ResidentStage21"
+roots = ["V14OwnerOperands"]
+needs = ["V14ResidentStage20"]
+
+[[lean_lib]]
+name = "V14ResidentStage22"
+roots = ["V14VirtualImage"]
+needs = ["V14ResidentStage21"]
+
+[[lean_lib]]
+name = "V14ResidentStage23"
+roots = ["V14OwnerImage"]
+needs = ["V14ResidentStage22"]
+
+[[lean_lib]]
+name = "V14ResidentStage24"
+roots = ["V14RedirectTemplate"]
+needs = ["V14ResidentStage23"]
+
+[[lean_lib]]
+name = "V14ResidentStage25"
+roots = ["V14TaggedStages"]
+needs = ["V14ResidentStage24"]
+
+[[lean_lib]]
+name = "V14ResidentStage26"
+roots = ["V14TaggedRedirect"]
+needs = ["V14ResidentStage25"]
+
+[[lean_lib]]
+name = "V14ResidentStage27"
+roots = ["V14GlobalTagsFront"]
+needs = ["V14ResidentStage26"]
+
+[[lean_lib]]
+name = "V14ResidentStage28"
+roots = ["V14GlobalTagsBack"]
+needs = ["V14ResidentStage27"]
+
+[[lean_lib]]
+name = "V14ResidentStage29"
+roots = ["V14GlobalBuilderImage"]
+needs = ["V14ResidentStage28"]
+
+[[lean_lib]]
+name = "V14ResidentStage30"
+roots = ["V14KahnSize"]
+needs = ["V14ResidentStage29"]
+
+[[lean_lib]]
+name = "V14ResidentStage31"
+roots = ["V14ForestSize"]
+needs = ["V14ResidentStage30"]
+
+[[lean_lib]]
+name = "V14ResidentStage32"
+roots = ["V14StaticSize"]
+needs = ["V14ResidentStage31"]
+
+[[lean_lib]]
+name = "V14ResidentStage33"
+roots = ["V14GlobalBuilderSize"]
+needs = ["V14ResidentStage32"]
+
+[[lean_lib]]
+name = "V14ResidentStage34"
+roots = ["V14UniformConcrete"]
+needs = ["V14ResidentStage33"]
+
+[[lean_lib]]
+name = "V14ResidentStage35"
+roots = ["V14UniformBounds"]
+needs = ["V14ResidentStage34"]
+
+[[lean_lib]]
+name = "V14ResidentStage36"
+roots = ["V14ResidentOracleProof"]
+needs = ["V14ResidentStage35"]
+
+[[lean_lib]]
+name = "PalomarSolutionV14"
+needs = ["V14ResidentStage36"]
